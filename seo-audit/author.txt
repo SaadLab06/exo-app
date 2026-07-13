@@ -1,0 +1,13 @@
+=== 'ecrivain' occurrences in article HTML ===
+1
+=== visible author area ===
+par secteur et guide d&#039;achat complet po
+par secteur et guide d&#039;achat complet po
+author" content="ecrivain" />
+author":{"name":"ecrivain","@id":"https://exos
+par secteur et guide d'achat complet pour fa
+par excellence, l’exosquelette force l’a
+Par ailleurs, on note 
+par le biais de l’entreprise.
+par le gouvernement, les exosquelettes milit
+par Dnsys, Hypershell ou Vigx, dont le prix 

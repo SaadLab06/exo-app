@@ -1,0 +1,32 @@
+<!-- EXO floating ad (FR) — NO sidebar needed. Paste into ONE Elementor "HTML" widget
+     placed anywhere in the Single Post / Search template. It floats itself to the
+     bottom-right on desktop, and shows inline (centered) on mobile.
+     Swap: link (href), texts, colors, image block. -->
+<style>
+  .exoad{font-family:inherit;width:300px;max-width:92vw;border:1px solid #e6eaf0;
+    border-radius:16px;overflow:hidden;background:#fff;
+    box-shadow:0 16px 44px rgba(20,40,80,.20);margin:24px auto;}
+  @media (min-width:1100px){
+    .exoad{position:fixed;right:22px;bottom:22px;margin:0;z-index:9999;}
+  }
+  .exoad__tag{padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.8px;
+    text-transform:uppercase;color:#9aa7b8;}
+  .exoad__img{height:160px;background:linear-gradient(160deg,#1f6fdb,#0c2f74);}
+  .exoad__body{padding:16px 16px 20px;text-align:center;}
+  .exoad__brand{font-size:11px;font-weight:800;letter-spacing:2px;color:#1f6fdb;}
+  .exoad__title{font-size:19px;font-weight:800;color:#0e1b2e;line-height:1.15;margin:8px 0;}
+  .exoad__sub{font-size:14px;color:#5b6b80;}
+  .exoad__btn{display:inline-block;margin-top:14px;background:#1f6fdb;color:#fff;
+    font-weight:700;padding:11px 26px;border-radius:999px;font-size:14px;text-decoration:none;}
+</style>
+<div class="exoad">
+  <div class="exoad__tag">Publicité</div>
+  <!-- Replace with advertiser image: style="...;background:url('...') center/cover" -->
+  <div class="exoad__img"></div>
+  <div class="exoad__body">
+    <div class="exoad__brand">HYPERSHELL</div>
+    <div class="exoad__title">Plus de puissance à chaque pas</div>
+    <div class="exoad__sub">Jusqu'à <b style="color:#1f6fdb;">800 €</b> de remise</div>
+    <a href="#" class="exoad__btn">Voir l'offre →</a>
+  </div>
+</div>

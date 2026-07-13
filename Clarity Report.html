@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clarity Report · exosquelette.fr</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF7F1;
+    --paper-2:#F3EEE4;
+    --ink:#211E1A;
+    --ink-soft:#5C564D;
+    --ink-faint:#928B7E;
+    --line:#DED7C8;
+    --line-soft:#E9E3D6;
+    --accent:#C24A26;     /* burnt rust — single signal color */
+    --accent-soft:#E7A98F;
+    --accent-wash:#F4E3D8;
+    --good:#3E6B4F;
+    --card:#FFFFFF;
+    --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    padding:0 0 80px;
+  }
+  .sheet{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 56px;
+  }
+
+  /* ─── Masthead ─────────────────────────────── */
+  .masthead{
+    border-bottom:2px solid var(--ink);
+    padding:54px 0 22px;
+    margin-bottom:4px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:32px;
+  }
+  .brand-eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .masthead h1{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:46px;
+    line-height:1.02;
+    letter-spacing:-.01em;
+  }
+  .masthead h1 em{font-style:italic;color:var(--ink-soft);font-weight:400}
+  .masthead .meta{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.9;
+    white-space:nowrap;
+  }
+  .masthead .meta b{color:var(--ink);font-weight:500}
+  .scope-bar{
+    display:flex;
+    gap:0;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-faint);
+    border-bottom:1px solid var(--line);
+    padding:12px 0 14px;
+    letter-spacing:.04em;
+  }
+  .scope-bar span{padding-right:28px;margin-right:28px;border-right:1px solid var(--line)}
+  .scope-bar span:last-child{border:none}
+  .scope-bar b{color:var(--ink);font-weight:600}
+
+  /* ─── Section frame ────────────────────────── */
+  section{padding:46px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+  .sec-num{
+    font-family:var(--mono);font-size:12px;color:var(--accent);
+    font-weight:600;letter-spacing:.1em;
+  }
+  .sec-head h2{
+    font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:-.01em;
+  }
+  .sec-head .sub{
+    font-size:12.5px;color:var(--ink-faint);margin-left:auto;font-family:var(--mono);
+    letter-spacing:.02em;
+  }
+
+  /* ─── KPI hero ─────────────────────────────── */
+  .kpi-row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line);background:var(--card);
+  }
+  .kpi{
+    padding:24px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .kpi:nth-child(3n){border-right:none}
+  .kpi:nth-last-child(-n+3){border-bottom:none}
+  .kpi .label{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:12px;
+  }
+  .kpi .val{
+    font-family:var(--mono);font-weight:600;font-size:38px;line-height:1;color:var(--ink);
+    letter-spacing:-.02em;
+  }
+  .kpi .val small{font-size:17px;color:var(--ink-soft);font-weight:500;margin-left:2px}
+  .kpi .note{font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.4}
+  .kpi .note .up{color:var(--accent);font-weight:600}
+
+  /* ─── Two-column grid ──────────────────────── */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .grid-2-asym{display:grid;grid-template-columns:1.15fr 1fr;gap:30px}
+
+  .panel{
+    border:1px solid var(--line);background:var(--card);padding:24px 26px 28px;
+  }
+  .panel-title{
+    font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .panel-title .tot{color:var(--ink-faint);font-size:10.5px;letter-spacing:.04em}
+  .panel-cap{font-size:12px;color:var(--ink-faint);margin-bottom:20px}
+
+  /* ─── Bar chart ────────────────────────────── */
+  .bars{display:flex;flex-direction:column;gap:13px}
+  .bar-row{display:grid;grid-template-columns:108px 1fr 52px;align-items:center;gap:14px}
+  .bar-row.wide{grid-template-columns:148px 1fr 52px}
+  .bar-label{
+    font-size:12.5px;color:var(--ink-soft);text-align:right;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .bar-track{height:18px;background:var(--paper-2);position:relative;border-radius:1px;overflow:hidden}
+  .bar-fill{
+    height:100%;background:var(--accent);border-radius:1px;
+    transition:width .9s cubic-bezier(.22,.61,.36,1);
+  }
+  .bar-fill.muted{background:var(--accent-soft)}
+  .bar-fill.ghost{background:var(--ink-faint);opacity:.5}
+  .bar-val{
+    font-family:var(--mono);font-size:12.5px;font-weight:500;text-align:right;color:var(--ink);
+  }
+
+  /* ─── Split / segmented bar ────────────────── */
+  .seg{display:flex;height:38px;border:1px solid var(--line);overflow:hidden;margin-bottom:18px}
+  .seg div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);
+    font-size:12px;font-weight:500;white-space:nowrap}
+  .seg-legend{display:flex;gap:22px;flex-wrap:wrap}
+  .seg-legend div{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-soft)}
+  .seg-legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+
+  /* ─── Stat list (geography rest) ───────────── */
+  .france-hero{
+    border:1px solid var(--line);background:var(--accent-wash);
+    padding:24px 26px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;
+  }
+  .france-hero .l{font-family:var(--serif);font-size:21px;font-weight:500}
+  .france-hero .l small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--accent);margin-top:4px}
+  .france-hero .r{font-family:var(--mono);font-size:42px;font-weight:600;color:var(--accent);letter-spacing:-.02em}
+  .france-hero .r small{font-size:16px;color:var(--ink-soft);font-weight:500}
+
+  /* ─── Content tables ───────────────────────── */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);text-align:left;font-weight:600;padding:0 0 12px;border-bottom:1px solid var(--ink);
+  }
+  thead th.num{text-align:right}
+  tbody td{padding:12px 0;border-bottom:1px solid var(--line-soft);vertical-align:middle;color:var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:none}
+  td.rank{font-family:var(--mono);color:var(--ink-faint);width:28px;font-size:12px}
+  td.path{color:var(--ink);font-family:var(--mono);font-size:12px;word-break:break-word}
+  td.path .dom{color:var(--ink-faint)}
+  td.title{color:var(--ink);max-width:0;width:100%}
+  td.num{text-align:right;font-family:var(--mono);font-weight:600;color:var(--ink);width:60px}
+  td.minibar{width:120px;padding-left:18px}
+  .mb-track{height:8px;background:var(--paper-2);border-radius:1px}
+  .mb-fill{height:100%;background:var(--accent);border-radius:1px}
+
+  /* ─── UX quality cards ─────────────────────── */
+  .ux-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ux-card{border:1px solid var(--line);background:var(--card);padding:20px 22px}
+  .ux-card .uxlabel{font-size:12.5px;color:var(--ink-soft);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .ux-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .ux-card .uxval{font-family:var(--mono);font-size:30px;font-weight:600;line-height:1}
+  .ux-card .uxval small{font-size:14px;color:var(--ink-faint);font-weight:500}
+  .ux-card .uxsub{font-size:11.5px;color:var(--ink-faint);margin-top:8px;font-family:var(--mono)}
+
+  /* ─── Crosstab matrix ──────────────────────── */
+  .matrix-note{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px;line-height:1.55}
+  .pill{
+    display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:2px;
+    background:var(--paper-2);color:var(--ink-soft);margin-left:6px;
+  }
+  .pill.accent{background:var(--accent-wash);color:var(--accent);font-weight:600}
+
+  /* ─── Callout ──────────────────────────────── */
+  .callout{
+    border-left:3px solid var(--accent);background:var(--card);padding:16px 22px;margin:4px 0 0;
+    font-size:13.5px;color:var(--ink-soft);line-height:1.6;
+  }
+  .callout b{color:var(--ink);font-weight:600}
+
+  /* ─── Footer ───────────────────────────────── */
+  footer{
+    border-top:2px solid var(--ink);margin-top:54px;padding-top:22px;
+    display:flex;justify-content:space-between;gap:24px;
+    font-family:var(--mono);font-size:11px;color:var(--ink-faint);line-height:1.7;
+  }
+  footer b{color:var(--ink-soft)}
+  .caveats{max-width:620px}
+  .caveats li{list-style:none;padding-left:18px;position:relative;margin-bottom:5px}
+  .caveats li:before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+  .divider{height:1px;background:var(--line);margin:8px 0}
+
+  @media print{
+    body{background:#fff;padding:0}
+    .sheet{max-width:none;padding:0 28px}
+    section{padding:30px 0 4px}
+    .page-break{break-before:page}
+    .panel,.kpi-row,.ux-card,.france-hero{box-shadow:none}
+    a{color:inherit}
+  }
+  @media (max-width:880px){
+    .sheet{padding:0 24px}
+    .grid-2,.grid-2-asym,.ux-grid,.kpi-row{grid-template-columns:1fr}
+    .kpi{border-right:none}
+    .masthead{flex-direction:column;align-items:flex-start}
+    .masthead .meta{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ════ MASTHEAD ════ -->
+  <header class="masthead">
+    <div>
+      <div class="brand-eyebrow">Behavioural Analytics Report</div>
+      <h1>exosquelette<em>.fr</em></h1>
+    </div>
+    <div class="meta">
+      Source · <b>Microsoft Clarity</b><br>
+      Project · <b>3317084221943226</b><br>
+      Window · <b>3 derniers jours</b><br>
+      Generated · <b>29 May 2026</b>
+    </div>
+  </header>
+  <div class="scope-bar">
+    <span>Le spécialiste français des exosquelettes</span>
+    <span>Sessions analysées · <b>1 013</b></span>
+    <span>Trafic humain · <b>98.1%</b></span>
+    <span>Marché dominant · <b>France 86.8%</b></span>
+  </div>
+
+  <!-- ════ 01 · OVERVIEW ════ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Vue d'ensemble</h2>
+      <span class="sub">core traffic & engagement</span>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="label">Sessions</div>
+        <div class="val">1 013</div>
+        <div class="note">dont <span class="up">19</span> sessions bot exclues du calcul</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Utilisateurs uniques</div>
+        <div class="val">1 045</div>
+        <div class="note">≈ 1.03 session par utilisateur</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Pages / session</div>
+        <div class="val">1.03</div>
+        <div class="note">navigation majoritairement mono-page</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Profondeur de scroll</div>
+        <div class="val">40.7<small>%</small></div>
+        <div class="note">moyenne de défilement par page</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Temps moyen / session</div>
+        <div class="val">121<small>s</small></div>
+        <div class="note">soit ≈ 2 min 01 s par visite</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Temps actif / session</div>
+        <div class="val">51<small>s</small></div>
+        <div class="note"><span class="up">42%</span> du temps réellement engagé</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <b>Lecture.</b> Un trafic propre (98 % humain) et fortement franco-français, mais une consommation
+      « one-shot » : ~1 page par session et 40 % de profondeur de scroll. Le levier principal n'est pas
+      l'acquisition — c'est la <b>profondeur d'engagement</b> et le maillage interne pour pousser une 2ᵉ page.
+    </div>
+  </section>
+
+  <!-- ════ 02 · AUDIENCE ════ -->
+  <section class="page-break">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>Audience &amp; matériel</h2>
+      <span class="sub">device · os · browser</span>
+    </div>
+
+    <!-- device split segmented -->
+    <div class="panel" style="margin-bottom:30px">
+      <div class="panel-title">Répartition par type d'appareil <span class="tot">n = 1 013 sessions</span></div>
+      <div class="panel-cap">PC reste majoritaire — atypique pour 2026 et révélateur d'une audience « recherche / comparaison au bureau ».</div>
+      <div class="seg">
+        <div style="width:59.3%;background:var(--accent)">PC · 601 · 59.3%</div>
+        <div style="width:37.9%;background:var(--ink)">Mobile · 384 · 37.9%</div>
+        <div style="width:2.8%;background:var(--ink-faint)" title="Tablet · 28"></div>
+      </div>
+      <div class="seg-legend">
+        <div><i style="background:var(--accent)"></i>PC — 601</div>
+        <div><i style="background:var(--ink)"></i>Mobile — 384</div>
+        <div><i style="background:var(--ink-faint)"></i>Tablette — 28</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Système d'exploitation <span class="tot">top 6</span></div>
+        <div class="panel-cap">par sessions</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Windows</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">426</div></div>
+          <div class="bar-row"><div class="bar-label">Android</div><div class="bar-track"><div class="bar-fill" style="width:71.4%"></div></div><div class="bar-val">304</div></div>
+          <div class="bar-row"><div class="bar-label">iOS</div><div class="bar-track"><div class="bar-fill" style="width:25.4%"></div></div><div class="bar-val">108</div></div>
+          <div class="bar-row"><div class="bar-label">Linux</div><div class="bar-track"><div class="bar-fill" style="width:24.4%"></div></div><div class="bar-val">104</div></div>
+          <div class="bar-row"><div class="bar-label">macOS</div><div class="bar-track"><div class="bar-fill muted" style="width:12.9%"></div></div><div class="bar-val">55</div></div>
+          <div class="bar-row"><div class="bar-label">ChromeOS</div><div class="bar-track"><div class="bar-fill muted" style="width:3.8%"></div></div><div class="bar-val">16</div></div>
+        </div>
+        <div class="callout" style="margin-top:20px;border-left-color:var(--ink-faint)">
+          <b>Linux à 104 (10%)</b> est inhabituellement élevé pour un site grand public — à surveiller comme possible trafic technique / scrapers semi-légitimes.
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Navigateur <span class="tot">top 10</span></div>
+        <div class="panel-cap">par sessions</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Chrome</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">429</div></div>
+          <div class="bar-row"><div class="bar-label">Chrome Mobile</div><div class="bar-track"><div class="bar-fill" style="width:54.5%"></div></div><div class="bar-val">234</div></div>
+          <div class="bar-row"><div class="bar-label">Edge</div><div class="bar-track"><div class="bar-fill" style="width:29.1%"></div></div><div class="bar-val">125</div></div>
+          <div class="bar-row"><div class="bar-label">Samsung Int.</div><div class="bar-track"><div class="bar-fill" style="width:15.9%"></div></div><div class="bar-val">68</div></div>
+          <div class="bar-row"><div class="bar-label">Mobile Safari</div><div class="bar-track"><div class="bar-fill" style="width:15.4%"></div></div><div class="bar-val">66</div></div>
+          <div class="bar-row"><div class="bar-label">Safari</div><div class="bar-track"><div class="bar-fill muted" style="width:7.0%"></div></div><div class="bar-val">30</div></div>
+          <div class="bar-row"><div class="bar-label">Google App</div><div class="bar-track"><div class="bar-fill muted" style="width:4.7%"></div></div><div class="bar-val">20</div></div>
+          <div class="bar-row"><div class="bar-label">Firefox</div><div class="bar-track"><div class="bar-fill muted" style="width:3.5%"></div></div><div class="bar-val">15</div></div>
+          <div class="bar-row"><div class="bar-label">Firefox Mobile</div><div class="bar-track"><div class="bar-fill muted" style="width:3.0%"></div></div><div class="bar-val">13</div></div>
+          <div class="bar-row"><div class="bar-label">Opera</div><div class="bar-track"><div class="bar-fill muted" style="width:2.6%"></div></div><div class="bar-val">11</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 03 · GEOGRAPHY ════ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Géographie</h2>
+      <span class="sub">sessions by country</span>
+    </div>
+
+    <div class="france-hero">
+      <div class="l">France <small>marché principal</small></div>
+      <div class="r">879 <small>· 86.8%</small></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Hors France <span class="tot">échelle relative au max (Belgique = 28)</span></div>
+      <div class="panel-cap">Barres remises à l'échelle hors France pour rester lisibles — sinon réduites à des slivers d'1 px.</div>
+      <div class="bars">
+        <div class="bar-row wide"><div class="bar-label">Belgique</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">28</div></div>
+        <div class="bar-row wide"><div class="bar-label">Pays-Bas</div><div class="bar-track"><div class="bar-fill" style="width:92.9%"></div></div><div class="bar-val">26</div></div>
+        <div class="bar-row wide"><div class="bar-label">Espagne</div><div class="bar-track"><div class="bar-fill" style="width:71.4%"></div></div><div class="bar-val">20</div></div>
+        <div class="bar-row wide"><div class="bar-label">Portugal</div><div class="bar-track"><div class="bar-fill" style="width:57.1%"></div></div><div class="bar-val">16</div></div>
+        <div class="bar-row wide"><div class="bar-label">Canada</div><div class="bar-track"><div class="bar-fill muted" style="width:39.3%"></div></div><div class="bar-val">11</div></div>
+        <div class="bar-row wide"><div class="bar-label">Réunion</div><div class="bar-track"><div class="bar-fill muted" style="width:21.4%"></div></div><div class="bar-val">6</div></div>
+        <div class="bar-row wide"><div class="bar-label">Suisse</div><div class="bar-track"><div class="bar-fill muted" style="width:21.4%"></div></div><div class="bar-val">6</div></div>
+        <div class="bar-row wide"><div class="bar-label">Luxembourg</div><div class="bar-track"><div class="bar-fill muted" style="width:10.7%"></div></div><div class="bar-val">3</div></div>
+        <div class="bar-row wide"><div class="bar-label">Chili</div><div class="bar-track"><div class="bar-fill muted" style="width:10.7%"></div></div><div class="bar-val">3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 04 · ACQUISITION ════ -->
+  <section class="page-break">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>Acquisition</h2>
+      <span class="sub">source of sessions</span>
+    </div>
+
+    <div class="seg" style="height:44px">
+      <div style="width:93.8%;background:var(--ink)">Navigation interne · exosquelette.fr · 960 · 93.8%</div>
+      <div style="width:6.2%;background:var(--accent)">Externe · 64</div>
+    </div>
+    <div class="panel-cap" style="margin-bottom:30px">
+      L'écrasante majorité des « referrers » sont des pages internes — c'est du maillage, pas de l'acquisition.
+      L'entrée externe réelle est faible mais qualitativement intéressante.
+    </div>
+
+    <div class="grid-2-asym">
+      <div class="panel">
+        <div class="panel-title">Sources externes <span class="tot">hors navigation interne · n = 64</span></div>
+        <div class="panel-cap">par sessions</div>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-label">Google</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">39</div></div>
+          <div class="bar-row"><div class="bar-label">Direct / aucun</div><div class="bar-track"><div class="bar-fill" style="width:41.0%"></div></div><div class="bar-val">16</div></div>
+          <div class="bar-row"><div class="bar-label">Bing</div><div class="bar-track"><div class="bar-fill muted" style="width:12.8%"></div></div><div class="bar-val">5</div></div>
+          <div class="bar-row"><div class="bar-label">Qwant</div><div class="bar-track"><div class="bar-fill muted" style="width:5.1%"></div></div><div class="bar-val">2</div></div>
+          <div class="bar-row"><div class="bar-label">ChatGPT</div><div class="bar-track"><div class="bar-fill ghost" style="width:5.1%"></div></div><div class="bar-val">2</div></div>
+        </div>
+      </div>
+      <div class="panel" style="background:var(--accent-wash);border-color:var(--accent-soft)">
+        <div class="panel-title" style="color:var(--accent)">Signal émergent</div>
+        <div style="font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1;margin:10px 0 14px">
+          2 sessions<br>via <em style="font-style:italic">ChatGPT</em>
+        </div>
+        <div style="font-size:13px;color:var(--ink-soft);line-height:1.6">
+          Première trace de trafic référé par un LLM. Volume négligeable aujourd'hui, mais c'est un canal
+          d'acquisition à instrumenter dès maintenant (citations, contenu structuré, comparatifs factuels).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 05 · CONTENT ════ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>Contenu</h2>
+      <span class="sub">top pages & entry points</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Pages les plus vues <span class="tot">par visites</span></div>
+        <div class="panel-cap">&nbsp;</div>
+        <table>
+          <thead><tr><th></th><th>Page</th><th class="num">Vues</th></tr></thead>
+          <tbody>
+            <tr><td class="rank">01</td><td class="path"><span class="dom">/</span>comparatif-exosquelette/</td><td class="num">110</td></tr>
+            <tr><td class="rank">02</td><td class="path"><span class="dom">/</span> (accueil)</td><td class="num">64</td></tr>
+            <tr><td class="rank">03</td><td class="path"><span class="dom">/</span>combien-coute-un-exosquelette-en-2025/</td><td class="num">38</td></tr>
+            <tr><td class="rank">04</td><td class="path"><span class="dom">/</span>exosquelettes-pour-les-personnes-agees…</td><td class="num">31</td></tr>
+            <tr><td class="rank">05</td><td class="path"><span class="dom">/</span>exosquelette-pour-larthrose-du-genou…</td><td class="num">27</td></tr>
+            <tr><td class="rank">06</td><td class="path"><span class="dom">/</span>blog/</td><td class="num">25</td></tr>
+            <tr><td class="rank">07</td><td class="path"><span class="dom">/</span>ou-acheter-un-exosquelette-en-france/</td><td class="num">25</td></tr>
+            <tr><td class="rank">08</td><td class="path"><span class="dom">/</span>produit/dnsys-x1/</td><td class="num">25</td></tr>
+            <tr><td class="rank">09</td><td class="path"><span class="dom">/</span>…passif-et…actif/</td><td class="num">22</td></tr>
+            <tr><td class="rank">10</td><td class="path"><span class="dom">/</span>produit/ultra-x-hypershell/</td><td class="num">21</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Titres de page <span class="tot">par sessions</span></div>
+        <div class="panel-cap">&nbsp;</div>
+        <table>
+          <thead><tr><th>Titre</th><th class="num">Sess.</th></tr></thead>
+          <tbody>
+            <tr><td class="title">Comparatif Exosquelette</td><td class="num">105</td></tr>
+            <tr><td class="title">Exosquelette.fr — le spécialiste français</td><td class="num">44</td></tr>
+            <tr><td class="title">Coût d'un exosquelette : prix en 2026</td><td class="num">38</td></tr>
+            <tr><td class="title">Exosquelettes pour personnes âgées</td><td class="num">31</td></tr>
+            <tr><td class="title">Blog Exosquelette.fr</td><td class="num">26</td></tr>
+            <tr><td class="title">Arthrose du genou : est-il efficace ?</td><td class="num">25</td></tr>
+            <tr><td class="title">Acheter un exosquelette en France</td><td class="num">25</td></tr>
+            <tr><td class="title">Dnsys X1 : le futur du mouvement</td><td class="num">24</td></tr>
+            <tr><td class="title">Exosquelette médical : comparatif</td><td class="num">24</td></tr>
+            <tr><td class="title">Hypershell X Ultra : taillé pour la course</td><td class="num">21</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <b>Le comparatif est le moteur du site.</b> « /comparatif-exosquelette/ » domine pages vues (110),
+      titres (105) <em>et</em> referrers internes (229) — c'est le hub de navigation. Les pages
+      <b>produit</b> (Dnsys&nbsp;X1, Hypershell) et les pages <b>intention d'achat / prix</b> suivent : l'audience est en phase de comparaison active.
+    </div>
+  </section>
+
+  <!-- ════ 06 · UX QUALITY ════ -->
+  <section class="page-break">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>Qualité d'expérience</h2>
+      <span class="sub">friction & error signals</span>
+    </div>
+    <div class="ux-grid">
+      <div class="ux-card">
+        <div class="uxlabel"><span class="ux-dot" style="background:var(--accent)"></span>Dead clicks</div>
+        <div class="uxval">4.64<small>%</small></div>
+        <div class="uxsub">83 clics · 48 pages · des sessions</div>
+      </div>
+      <div class="ux-card">
+        <div class="uxlabel"><span class="ux-dot" style="background:var(--good)"></span>Rage clicks</div>
+        <div class="uxval">0.1<small>%</small></div>
+        <div class="uxsub">1 occurrence</div>
+      </div>
+      <div class="ux-card">
+        <div class="uxlabel"><span class="ux-dot" style="background:var(--good)"></span>Erreurs script</div>
+        <div class="uxval">0.1<small>%</small></div>
+        <div class="uxsub">1 occurrence</div>
+      </div>
+      <div class="ux-card">
+        <div class="uxlabel"><span class="ux-dot" style="background:var(--good)"></span>Excessive scroll</div>
+        <div class="uxval">0<small>%</small></div>
+        <div class="uxsub">aucun signal</div>
+      </div>
+      <div class="ux-card">
+        <div class="uxlabel"><span class="ux-dot" style="background:var(--good)"></span>Quickback clicks</div>
+        <div class="uxval">0<small>%</small></div>
+        <div class="uxsub">aucun retour rapide</div>
+      </div>
+      <div class="ux-card">
+        <div class="uxlabel"><span class="ux-dot" style="background:var(--good)"></span>Error clicks</div>
+        <div class="uxval">0<small>%</small></div>
+        <div class="uxsub">aucun signal</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:24px">
+      <b>Site sain.</b> Le seul signal de friction notable est le <b>dead click à 4.64%</b> — des clics sur
+      des éléments non-interactifs (images de produits ? logos de marques ?). Concentré sur 48 pages, il vaut
+      un audit ciblé des heatmaps Clarity pour identifier ce que les visiteurs <em>croient</em> cliquable.
+    </div>
+  </section>
+
+  <!-- ════ 07 · CROSSTABS ════ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <h2>Croisements dimensionnels</h2>
+      <span class="sub">country × device · os × browser</span>
+    </div>
+    <p class="matrix-note">
+      Données croisées via les paramètres <span class="pill">dimension1</span><span class="pill">dimension2</span>
+      de l'API Clarity. <b>37</b> combinaisons pays × appareil et <b>23</b> combinaisons OS × navigateur au total —
+      les principales ci-dessous.
+    </p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-title">Pays × Appareil <span class="tot">top 8 / 37</span></div>
+        <div class="panel-cap">par sessions</div>
+        <table>
+          <thead><tr><th>Segment</th><th class="num">Sess.</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="path">France <span class="pill accent">PC</span></td><td class="num">527</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:100%"></div></div></td></tr>
+            <tr><td class="path">France <span class="pill">Mobile</span></td><td class="num">331</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:62.8%"></div></div></td></tr>
+            <tr><td class="path">Pays-Bas <span class="pill accent">PC</span></td><td class="num">25</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:4.7%"></div></div></td></tr>
+            <tr><td class="path">Espagne <span class="pill">Mobile</span></td><td class="num">20</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:3.8%"></div></div></td></tr>
+            <tr><td class="path">France <span class="pill">Tablette</span></td><td class="num">19</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:3.6%"></div></div></td></tr>
+            <tr><td class="path">Portugal <span class="pill accent">PC</span></td><td class="num">16</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:3.0%"></div></div></td></tr>
+            <tr><td class="path">Belgique <span class="pill">Mobile</span></td><td class="num">14</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:2.7%"></div></div></td></tr>
+            <tr><td class="path">Belgique <span class="pill accent">PC</span></td><td class="num">12</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:2.3%"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">OS × Navigateur <span class="tot">top 8 / 23</span></div>
+        <div class="panel-cap">par sessions</div>
+        <table>
+          <thead><tr><th>Segment</th><th class="num">Sess.</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="path">Windows · Chrome</td><td class="num">276</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:100%"></div></div></td></tr>
+            <tr><td class="path">Android · Chrome Mobile</td><td class="num">214</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:77.5%"></div></div></td></tr>
+            <tr><td class="path">Windows · Edge</td><td class="num">125</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:45.3%"></div></div></td></tr>
+            <tr><td class="path">Linux · Chrome</td><td class="num">102</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:37.0%"></div></div></td></tr>
+            <tr><td class="path">iOS · Mobile Safari</td><td class="num">66</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:23.9%"></div></div></td></tr>
+            <tr><td class="path">Android · Samsung Int.</td><td class="num">66</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:23.9%"></div></div></td></tr>
+            <tr><td class="path">macOS · Safari</td><td class="num">30</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:10.9%"></div></div></td></tr>
+            <tr><td class="path">macOS · Chrome</td><td class="num">24</td><td class="minibar"><div class="mb-track"><div class="mb-fill" style="width:8.7%"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:24px">
+      <b>Edge sur Windows pèse 125 sessions</b> (3ᵉ combinaison) — un navigateur souvent négligé en QA.
+      Vérifier le rendu du comparatif et des pages produit sous Edge. Le couple <b>Windows + PC</b> confirme
+      l'audience desktop « recherche au bureau ».
+    </div>
+  </section>
+
+  <!-- ════ FOOTER ════ -->
+  <footer>
+    <div class="caveats">
+      <b>MÉTHODE &amp; LIMITES</b>
+      <ul style="margin-top:8px">
+        <li>Fenêtre de 3 jours — maximum autorisé par l'API Clarity Data Export.</li>
+        <li>Les « referrers » incluent la navigation interne (page → page), d'où la dominance de exosquelette.fr.</li>
+        <li>Sessions bot (19) exclues des % d'engagement ; trafic Linux à surveiller.</li>
+        <li>Top-N par dimension (10 lignes) — la longue traîne n'est pas affichée.</li>
+      </ul>
+    </div>
+    <div style="text-align:right">
+      <b>exosquelette.fr</b><br>
+      Clarity project 3317084221943226<br>
+      Report generated 29 May 2026<br>
+      Data · Microsoft Clarity Export API
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Animate bars on load — width is the source of truth, we just delay the paint
+  document.addEventListener('DOMContentLoaded', () => {
+    const fills = document.querySelectorAll('.bar-fill, .mb-fill');
+    fills.forEach(f => {
+      const w = f.style.width;
+      f.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { f.style.width = w; }));
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+=== HOME JSON-LD @types ===
+     34 "@type":"Question"
+     34 "@type":"Answer"
+      2 "@type":"ImageObject"
+      1 "@type":"WebSite"
+      1 "@type":"WebPage"
+      1 "@type":"SearchAction"
+      1 "@type":"ReadAction"
+      1 "@type":"PropertyValueSpecification"
+      1 "@type":"Organization"
+      1 "@type":"ListItem"
+      1 "@type":"FAQPage"
+      1 "@type":"EntryPoint"
+      1 "@type":"BreadcrumbList"
+
+=== sameAs present anywhere? ===
+0
+=== contactPoint present? ===
+0
+=== home FAQ questions ===
+Qu'est-ce qu'un exosquelette et comment fonctionne-t-il ?
+\u00c0 quoi sert un exosquelette ? Quelles sont les applications ?
+Quels sont les diff\u00e9rents types d'exosquelettes ?
+Quelle est la diff\u00e9rence entre un exosquelette passif et un exosquelette actif ?
+Quelle est la diff\u00e9rence entre un exosquelette m\u00e9dical et un exosquelette industriel ?
+Quels sont les avantages d\u2019un exosquelette pour le travail ?
+Dans quels secteurs utilise-t-on des exosquelettes ?
+Les exosquelettes sont-ils utilis\u00e9s dans le domaine m\u00e9dical ?
+Quels sont les exosquelettes adapt\u00e9s aux personnes handicap\u00e9es ?
+Un exosquelette peut-il am\u00e9liorer les performances sportives ?
+Combien co\u00fbte un exosquelette ?
+Pourquoi le prix d\u2019un exosquelette varie-t-il autant ?

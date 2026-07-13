@@ -1,0 +1,168 @@
+{
+  "day": "2026-05-29",
+  "throttling": "devtools (mobile/desktop preset values applied for real)",
+  "results": [
+    {
+      "id": "home",
+      "url": "https://exosquelette.fr/",
+      "formFactor": "mobile",
+      "attempts": 1,
+      "challengeCleared": true,
+      "runtimeError": null,
+      "scores": {
+        "performance": 73,
+        "accessibility": 91,
+        "best-practices": 71,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 2470,
+        "CLS": 0,
+        "TBT": 1249,
+        "FCP": 1186,
+        "TTFB": 255,
+        "SpeedIndex": 2036,
+        "INP": null
+      },
+      "finalUrl": "https://exosquelette.fr/",
+      "fetchTime": "2026-05-29T15:35:48.569Z",
+      "lhVersion": "12.8.2",
+      "runWarnings": []
+    },
+    {
+      "id": "home",
+      "url": "https://exosquelette.fr/",
+      "formFactor": "desktop",
+      "attempts": 1,
+      "challengeCleared": true,
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 91,
+        "best-practices": 78,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 554,
+        "CLS": 0.049617,
+        "TBT": 0,
+        "FCP": 479,
+        "TTFB": 299,
+        "SpeedIndex": 563,
+        "INP": null
+      },
+      "finalUrl": "https://exosquelette.fr/",
+      "fetchTime": "2026-05-29T15:36:23.531Z",
+      "lhVersion": "12.8.2",
+      "runWarnings": []
+    },
+    {
+      "id": "category",
+      "url": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "formFactor": "mobile",
+      "attempts": 1,
+      "challengeCleared": true,
+      "runtimeError": null,
+      "scores": {
+        "performance": 87,
+        "accessibility": 96,
+        "best-practices": 75,
+        "seo": 92
+      },
+      "metrics": {
+        "LCP": 1611,
+        "CLS": 0,
+        "TBT": 475,
+        "FCP": 1414,
+        "TTFB": 309,
+        "SpeedIndex": 1617,
+        "INP": null
+      },
+      "finalUrl": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "fetchTime": "2026-05-29T15:36:52.610Z",
+      "lhVersion": "12.8.2",
+      "runWarnings": []
+    },
+    {
+      "id": "category",
+      "url": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "formFactor": "desktop",
+      "attempts": 1,
+      "challengeCleared": true,
+      "runtimeError": null,
+      "scores": {
+        "performance": 99,
+        "accessibility": 96,
+        "best-practices": 78,
+        "seo": 92
+      },
+      "metrics": {
+        "LCP": 538,
+        "CLS": 0.064498,
+        "TBT": 0,
+        "FCP": 538,
+        "TTFB": 396,
+        "SpeedIndex": 603,
+        "INP": null
+      },
+      "finalUrl": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "fetchTime": "2026-05-29T15:37:23.963Z",
+      "lhVersion": "12.8.2",
+      "runWarnings": []
+    },
+    {
+      "id": "product",
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "formFactor": "mobile",
+      "attempts": 1,
+      "challengeCleared": true,
+      "runtimeError": null,
+      "scores": {
+        "performance": 72,
+        "accessibility": 97,
+        "best-practices": 75,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 2150,
+        "CLS": 0,
+        "TBT": 1519,
+        "FCP": 1725,
+        "TTFB": 320,
+        "SpeedIndex": 2372,
+        "INP": null
+      },
+      "finalUrl": "https://exosquelette.fr/produit/dnsys-x1/",
+      "fetchTime": "2026-05-29T15:37:51.179Z",
+      "lhVersion": "12.8.2",
+      "runWarnings": []
+    },
+    {
+      "id": "product",
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "formFactor": "desktop",
+      "attempts": 1,
+      "challengeCleared": true,
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 97,
+        "best-practices": 78,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 501,
+        "CLS": 0.014562,
+        "TBT": 0,
+        "FCP": 448,
+        "TTFB": 307,
+        "SpeedIndex": 529,
+        "INP": null
+      },
+      "finalUrl": "https://exosquelette.fr/produit/dnsys-x1/",
+      "fetchTime": "2026-05-29T15:38:22.210Z",
+      "lhVersion": "12.8.2",
+      "runWarnings": []
+    }
+  ]
+}

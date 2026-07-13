@@ -1,0 +1,32 @@
+=== HOME RESPONSE HEADERS ===
+HTTP/1.1 200 OK
+Date: Wed, 24 Jun 2026 11:23:06 GMT
+Content-Type: text/html; charset=UTF-8
+Connection: keep-alive
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Accept-Ch: Sec-CH-UA-Mobile
+Cache-Control: no-cache
+X-Request-Id: 6133390a3fa076f1602dc34967da29ad
+X-Nitro-Cache: HIT
+X-Nitro-Cache-From: drop-in
+Vary: user-agent,Accept-Encoding
+X-Nitro-Rev: b525935
+Link: <https://cdn-ildfkoj.nitrocdn.com>; rel=preconnect, <https://exosquelette.fr/wp-json/>; rel="https://api.w.org/", <https://exosquelette.fr/wp-json/wp/v2/pages/96>; rel="alternate"; title="JSON"; type="application/json", <https://exosquelette.fr/>; rel=shortlink
+X-Nitro-Expires: 1782460807
+X-Cache-Ctime: 1782206647
+Access-Control-Allow-Credentials: true
+X-Orig-Rid: 6133390a3fa076f1602dc34967da29ad
+X-Anubis-Action: 
+X-Anubis-Rule: 
+X-Anubis-Status: 
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce
+Edge-Cache-Engine-Mode: ACTIVE
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=XZCxxogm2F%2FSsJKXjooo9aH1cubD5ElFvibg%2Fh4v9EjCsKXPyBykmdI1PrKDcXLuFru44PBJbI28ECLh4j0XwHMmFw2NMrZ1phY3tIzVavN8Q%2BbphpfOWpLGCN5FD15QWsg%3D"}]}
+X-Cache-Status: MISS
+Alt-Svc: h3=":443"; ma=86400
+Cf-Cache-Status: DYNAMIC
+Server: cloudflare
+CF-RAY: a10b5bc7edee4e1f-ORN
+

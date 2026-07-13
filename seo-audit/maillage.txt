@@ -1,0 +1,6 @@
+=== internal link counts (<a href to exosquelette.fr or relative) ===
+__home : 54 internal links
+produit_hilti-exo-01 : 52 internal links
+categorie-produit_militaire : 51 internal links
+fabricant_avis-hilti : 53 internal links
+combien-coute-un-exosquelette-en-2025 : 53 internal links

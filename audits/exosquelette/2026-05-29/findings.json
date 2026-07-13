@@ -1,0 +1,213 @@
+{
+  "day": "2026-05-29",
+  "lighthouse": {
+    "home-mobile": {
+      "url": "https://exosquelette.fr/",
+      "scores": {
+        "performance": 73,
+        "accessibility": 91,
+        "best-practices": 71,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 2470,
+        "CLS": 0,
+        "TBT": 1249,
+        "FCP": 1186,
+        "TTFB": 255,
+        "SpeedIndex": 2036,
+        "INP": null
+      },
+      "error": null
+    },
+    "home-desktop": {
+      "url": "https://exosquelette.fr/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 91,
+        "best-practices": 78,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 554,
+        "CLS": 0.049617,
+        "TBT": 0,
+        "FCP": 479,
+        "TTFB": 299,
+        "SpeedIndex": 563,
+        "INP": null
+      },
+      "error": null
+    },
+    "category-mobile": {
+      "url": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "scores": {
+        "performance": 87,
+        "accessibility": 96,
+        "best-practices": 75,
+        "seo": 92
+      },
+      "metrics": {
+        "LCP": 1611,
+        "CLS": 0,
+        "TBT": 475,
+        "FCP": 1414,
+        "TTFB": 309,
+        "SpeedIndex": 1617,
+        "INP": null
+      },
+      "error": null
+    },
+    "category-desktop": {
+      "url": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "scores": {
+        "performance": 99,
+        "accessibility": 96,
+        "best-practices": 78,
+        "seo": 92
+      },
+      "metrics": {
+        "LCP": 538,
+        "CLS": 0.064498,
+        "TBT": 0,
+        "FCP": 538,
+        "TTFB": 396,
+        "SpeedIndex": 603,
+        "INP": null
+      },
+      "error": null
+    },
+    "product-mobile": {
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "scores": {
+        "performance": 72,
+        "accessibility": 97,
+        "best-practices": 75,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 2150,
+        "CLS": 0,
+        "TBT": 1519,
+        "FCP": 1725,
+        "TTFB": 320,
+        "SpeedIndex": 2372,
+        "INP": null
+      },
+      "error": null
+    },
+    "product-desktop": {
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 97,
+        "best-practices": 78,
+        "seo": 85
+      },
+      "metrics": {
+        "LCP": 501,
+        "CLS": 0.014562,
+        "TBT": 0,
+        "FCP": 448,
+        "TTFB": 307,
+        "SpeedIndex": 529,
+        "INP": null
+      },
+      "error": null
+    }
+  },
+  "crawl": {
+    "blocked": false,
+    "consoleErrors": 0,
+    "failedRequests": 0,
+    "overflowPages": [],
+    "brokenReal": 0,
+    "brokenFP": 1,
+    "flaggedLinks": [
+      {
+        "url": "https://exosquelette.fr/cdn-cgi/l/email-protection",
+        "status": 404,
+        "source": "https://exosquelette.fr/",
+        "verdict": "benign"
+      }
+    ]
+  },
+  "tracking": {
+    "clarityTagId": "wnt3gd627u",
+    "clarityBeacon": true,
+    "analyticsPresent": false,
+    "conversionWired": false,
+    "consentPlatform": "unknown-cmp-present"
+  },
+  "status": "🔴 Red",
+  "counts": {
+    "p0": 1,
+    "p1": 4,
+    "p2": 5
+  },
+  "regressions": null,
+  "improvements": null,
+  "priorDay": null,
+  "p0": [
+    "No analytics/conversion tracking on the lead funnel — only Microsoft Clarity (behavioural). Lead submissions cannot be counted/attributed. Add GA4 (via GTM) + a `generate_lead`/`form_submit` event on the contact form (+ Ads conversion if running ads). Verify on staging."
+  ],
+  "p1": [
+    "High mobile TBT 1249ms on home → INP risk; defer/segment JS.",
+    "High mobile TBT 1519ms on product → INP risk; defer/segment JS.",
+    "Best-Practices < 90 on 3 page(s). Actionable: image-aspect-ratio, image-size-responsive.",
+    "SEO < 95 on 3 page(s). Actionable: crawlable-anchors."
+  ],
+  "p2": [
+    "LCP (mobile) 2.47s on home is near the 2.5s limit — monitor.",
+    "1 link flagged but benign (Cloudflare email-obfuscation / CF-blocked). Documented, no action.",
+    "`robots-txt`: robots.txt 'error' is typically the `Content-Signal` AI-opt-out directive Lighthouse doesn't recognise — likely intentional; verify then ignore.",
+    "`third-party-cookies`: Driven by Microsoft Clarity's cookies; unavoidable while Clarity is used. Informational.",
+    "`inspector-issues`: DevTools 'Issues' entry is the same third-party-cookie deprecation. Informational."
+  ],
+  "thresholds": {
+    "perfMobile": 70,
+    "perfDesktop": 90,
+    "accessibility": 90,
+    "bestPractices": 90,
+    "seo": 95,
+    "LCP": 2500,
+    "CLS": 0.1,
+    "INP": 200,
+    "mobileTBTWarn": 600
+  },
+  "pagesOrder": [
+    "home",
+    "category",
+    "product"
+  ],
+  "expectedTracking": {
+    "clarityTagId": "wnt3gd627u",
+    "analyticsId": null,
+    "conversionSignal": null,
+    "consentPlatform": "none-detected"
+  },
+  "trackingFunnel": [
+    {
+      "step": 1,
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "cmp": "unknown-cmp-present",
+      "clarityTagId": "wnt3gd627u",
+      "clarityBeacon": true,
+      "gtmId": null,
+      "gtagId": null,
+      "ga4Hit": false,
+      "convIds": []
+    },
+    {
+      "step": 2,
+      "url": "https://exosquelette.fr/nous-contacter/",
+      "cmp": "none-detected",
+      "clarityTagId": "wnt3gd627u",
+      "clarityBeacon": true,
+      "gtmId": null,
+      "gtagId": null,
+      "ga4Hit": false,
+      "convIds": []
+    }
+  ]
+}

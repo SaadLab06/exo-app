@@ -1,0 +1,8 @@
+=== UPPERCASE URL CHECK ===
+code=200 size=246653
+title of returned page:
+<title>Coût d&#039;un exosquelette : état des prix en 2026</title>
+canonical of returned page:
+<link rel="canonical" href="https://exosquelette.fr/combien-coute-un-exosquelette-en-2025/" />
+is 404?:
+0

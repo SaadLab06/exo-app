@@ -1,0 +1,9 @@
+=== TIMING / SIZE ===
+URL                                                                        TTFB    TOTAL      BYTES
+0.359146 0.592000 524498 https://exosquelette.fr//
+0.325947 0.516023 336515 https://exosquelette.fr/blog/
+1.375153 1.526736 214993 https://exosquelette.fr/categorie-produit/militaire/
+1.403426 1.544714 240681 https://exosquelette.fr/produit/hilti-exo-01/
+0.496380 0.686723 346351 https://exosquelette.fr/combien-coute-un-exosquelette-en-2025/
+1.398992 1.585461 272119 https://exosquelette.fr/fabricant/avis-hilti/
+1.202845 1.343809 224952 https://exosquelette.fr/shop/

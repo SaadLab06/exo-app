@@ -1,0 +1,133 @@
+{
+  "day": "2026-05-29",
+  "note": "Accepting the cookie banner is consent verification, not a lead submission.",
+  "funnel": [
+    {
+      "step": 1,
+      "id": "entry-product",
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "finalStatus": 200,
+      "cmp": "unknown-cmp-present",
+      "consentAccepted": false,
+      "acceptedBy": null,
+      "forms": {
+        "anyForms": 3,
+        "cf7Forms": 0,
+        "wpcf7Script": false,
+        "adsConversionIds": []
+      },
+      "preConsent": {
+        "clarity": {
+          "tagId": null,
+          "beaconFired": false,
+          "apiPresent": false,
+          "clckCookie": false
+        },
+        "analytics": {
+          "gtmId": null,
+          "gtagId": null,
+          "ga4HitFired": false,
+          "ga4Tid": null,
+          "adsHit": false,
+          "hasDataLayer": false,
+          "hasGtag": false,
+          "gaCookies": [],
+          "dataLayerEvents": []
+        },
+        "trackingHosts": []
+      },
+      "postConsent": {
+        "clarity": {
+          "tagId": "wnt3gd627u",
+          "beaconFired": true,
+          "apiPresent": true,
+          "clckCookie": true
+        },
+        "analytics": {
+          "gtmId": null,
+          "gtagId": null,
+          "ga4HitFired": false,
+          "ga4Tid": null,
+          "adsHit": false,
+          "hasDataLayer": false,
+          "hasGtag": false,
+          "gaCookies": [
+            "_clck"
+          ],
+          "dataLayerEvents": []
+        },
+        "trackingHosts": [
+          "www.clarity.ms",
+          "scripts.clarity.ms",
+          "c.clarity.ms",
+          "d.clarity.ms"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "id": "lead-contact",
+      "url": "https://exosquelette.fr/nous-contacter/",
+      "finalStatus": 200,
+      "cmp": "none-detected",
+      "consentAccepted": false,
+      "acceptedBy": null,
+      "forms": {
+        "anyForms": 3,
+        "cf7Forms": 0,
+        "wpcf7Script": false,
+        "adsConversionIds": []
+      },
+      "preConsent": {
+        "clarity": {
+          "tagId": null,
+          "beaconFired": false,
+          "apiPresent": false,
+          "clckCookie": true
+        },
+        "analytics": {
+          "gtmId": null,
+          "gtagId": null,
+          "ga4HitFired": false,
+          "ga4Tid": null,
+          "adsHit": false,
+          "hasDataLayer": false,
+          "hasGtag": false,
+          "gaCookies": [
+            "_clck"
+          ],
+          "dataLayerEvents": []
+        },
+        "trackingHosts": []
+      },
+      "postConsent": {
+        "clarity": {
+          "tagId": "wnt3gd627u",
+          "beaconFired": true,
+          "apiPresent": true,
+          "clckCookie": true
+        },
+        "analytics": {
+          "gtmId": null,
+          "gtagId": null,
+          "ga4HitFired": false,
+          "ga4Tid": null,
+          "adsHit": false,
+          "hasDataLayer": false,
+          "hasGtag": false,
+          "gaCookies": [
+            "_clck",
+            "_clsk"
+          ],
+          "dataLayerEvents": []
+        },
+        "trackingHosts": [
+          "www.clarity.ms",
+          "scripts.clarity.ms",
+          "c.clarity.ms",
+          "d.clarity.ms"
+        ]
+      }
+    }
+  ]
+}

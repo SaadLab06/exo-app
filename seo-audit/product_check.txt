@@ -1,0 +1,9 @@
+=== PRODUCT MICRODATA/SCHEMA CHECK (hilti-exo-01) ===
+-- itemtype occurrences --
+      1 itemtype="https://schema.org/Blog"
+-- 'Product' in ld+json? --
+0
+-- price / offer mentions in ld+json --
+4
+-- WooCommerce add-to-cart present? --
+85

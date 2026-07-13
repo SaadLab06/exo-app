@@ -1,0 +1,3 @@
+=== OUTBOUND EXTERNAL LINKS (article: ou-acheter) ===
+
+=== rel attributes on external links (sample article) ===

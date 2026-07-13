@@ -1,0 +1,11 @@
+=== REDIRECTS (code + final) ===
+http://exosquelette.fr/
+  -> http:200  redirects:1  final:https://exosquelette.fr/
+http://www.exosquelette.fr/
+  -> http:200  redirects:2  final:https://exosquelette.fr/
+https://www.exosquelette.fr/
+  -> http:200  redirects:1  final:https://exosquelette.fr/
+https://exosquelette.fr/blog
+  -> http:200  redirects:1  final:https://exosquelette.fr/blog/
+https://exosquelette.fr/Combien-Coute-Un-Exosquelette-En-2025/
+  -> http:200  redirects:0  final:https://exosquelette.fr/Combien-Coute-Un-Exosquelette-En-2025/

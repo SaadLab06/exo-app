@@ -1,0 +1,10 @@
+{
+  "name": "exosquelette-audit-tooling",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local audit tooling for exosquelette.fr (EX-20). Not the audited site.",
+  "dependencies": {
+    "lighthouse": "^12.0.0",
+    "playwright": "^1.48.0"
+  }
+}

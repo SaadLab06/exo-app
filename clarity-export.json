@@ -1,0 +1,373 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": "1011",
+        "sessionsWithMetricPercentage": 4.65,
+        "sessionsWithoutMetricPercentage": 95.35,
+        "pagesViews": "48",
+        "subTotal": "83"
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": "1011",
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": "0",
+        "subTotal": "0"
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": "1011",
+        "sessionsWithMetricPercentage": 0.1,
+        "sessionsWithoutMetricPercentage": 99.9,
+        "pagesViews": "1",
+        "subTotal": "1"
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": "1011",
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": "0",
+        "subTotal": "0"
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": "1011",
+        "sessionsWithMetricPercentage": 0.1,
+        "sessionsWithoutMetricPercentage": 99.9,
+        "pagesViews": "1",
+        "subTotal": "1"
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": "1011",
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": "0",
+        "subTotal": "0"
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 40.74
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": "1011",
+        "totalBotSessionCount": "19",
+        "distinctUserCount": "1043",
+        "pagesPerSessionPercentage": 1.0285714285714285
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": "120",
+        "activeTime": "51"
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Chrome",
+        "sessionsCount": "427"
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": "234"
+      },
+      {
+        "name": "Edge",
+        "sessionsCount": "125"
+      },
+      {
+        "name": "SamsungInternet",
+        "sessionsCount": "68"
+      },
+      {
+        "name": "MobileSafari",
+        "sessionsCount": "66"
+      },
+      {
+        "name": "Safari",
+        "sessionsCount": "30"
+      },
+      {
+        "name": "GoogleApp",
+        "sessionsCount": "20"
+      },
+      {
+        "name": "Firefox",
+        "sessionsCount": "15"
+      },
+      {
+        "name": "FirefoxMobile",
+        "sessionsCount": "13"
+      },
+      {
+        "name": "Opera",
+        "sessionsCount": "11"
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": "599"
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": "384"
+      },
+      {
+        "name": "Tablet",
+        "sessionsCount": "28"
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": "424"
+      },
+      {
+        "name": "Android",
+        "sessionsCount": "304"
+      },
+      {
+        "name": "IOS",
+        "sessionsCount": "108"
+      },
+      {
+        "name": "Linux",
+        "sessionsCount": "104"
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": "55"
+      },
+      {
+        "name": "ChromeOS",
+        "sessionsCount": "16"
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "France",
+        "sessionsCount": "877"
+      },
+      {
+        "name": "Belgium",
+        "sessionsCount": "28"
+      },
+      {
+        "name": "Netherlands",
+        "sessionsCount": "26"
+      },
+      {
+        "name": "Spain",
+        "sessionsCount": "20"
+      },
+      {
+        "name": "Portugal",
+        "sessionsCount": "16"
+      },
+      {
+        "name": "Canada",
+        "sessionsCount": "11"
+      },
+      {
+        "name": "Réunion",
+        "sessionsCount": "6"
+      },
+      {
+        "name": "Switzerland",
+        "sessionsCount": "6"
+      },
+      {
+        "name": "Luxembourg",
+        "sessionsCount": "3"
+      },
+      {
+        "name": "Chile",
+        "sessionsCount": "3"
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "Comparatif Exosquelette - Exosquelette",
+        "sessionsCount": "105"
+      },
+      {
+        "name": "Exosquelette.fr – Le spécialiste français des exosquelettes",
+        "sessionsCount": "44"
+      },
+      {
+        "name": "Coût d'un exosquelette : état des prix en 2026",
+        "sessionsCount": "38"
+      },
+      {
+        "name": "Exosquelettes pour les personnes âgées : mobilité et autonomie ?",
+        "sessionsCount": "31"
+      },
+      {
+        "name": "Blog Exosquelette.fr | Actualités, innovations et conseils",
+        "sessionsCount": "26"
+      },
+      {
+        "name": "Exosquelette pour l'arthrose du genou : est-il vraiment efficace ?",
+        "sessionsCount": "25"
+      },
+      {
+        "name": "Acheter un exosquelette en France : voici tous les points de vente",
+        "sessionsCount": "25"
+      },
+      {
+        "name": "Dnsys X1 exosquelette : le futur du mouvement !",
+        "sessionsCount": "24"
+      },
+      {
+        "name": "Exosquelette médical : comparatif pour rééducation et mobilité - Exosquelette",
+        "sessionsCount": "24"
+      },
+      {
+        "name": "Hypershell X Ultra : L'exosquelette taillé pour la course",
+        "sessionsCount": "21"
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "https://exosquelette.fr/comparatif-exosquelette/",
+        "sessionsCount": "229"
+      },
+      {
+        "name": "https://exosquelette.fr/",
+        "sessionsCount": "87"
+      },
+      {
+        "name": "https://exosquelette.fr/exosquelettes-pour-les-personnes-agees-un-espoir-pour-la-mobilite/",
+        "sessionsCount": "43"
+      },
+      {
+        "name": "https://exosquelette.fr/produit/dnsys-x1/",
+        "sessionsCount": "41"
+      },
+      {
+        "name": "https://www.google.com/",
+        "sessionsCount": "38"
+      },
+      {
+        "name": "https://exosquelette.fr/ou-acheter-un-exosquelette-en-france/",
+        "sessionsCount": "33"
+      },
+      {
+        "name": "https://exosquelette.fr/exosquelette-et-manutention-les-meilleurs-modeles-pour-soulever-les-charges-lourdes/",
+        "sessionsCount": "33"
+      },
+      {
+        "name": "https://exosquelette.fr/combien-coute-un-exosquelette-en-2025/",
+        "sessionsCount": "26"
+      },
+      {
+        "name": "https://exosquelette.fr/exosquelette-pour-larthrose-du-genou-une-solution-efficace/",
+        "sessionsCount": "24"
+      },
+      {
+        "name": "https://exosquelette.fr/categorie-produit/medical-reeducation/",
+        "sessionsCount": "23"
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://exosquelette.fr/comparatif-exosquelette/",
+        "visitsCount": "110"
+      },
+      {
+        "url": "https://exosquelette.fr/",
+        "visitsCount": "64"
+      },
+      {
+        "url": "https://exosquelette.fr/combien-coute-un-exosquelette-en-2025/",
+        "visitsCount": "38"
+      },
+      {
+        "url": "https://exosquelette.fr/exosquelettes-pour-les-personnes-agees-un-espoir-pour-la-mobilite/",
+        "visitsCount": "31"
+      },
+      {
+        "url": "https://exosquelette.fr/exosquelette-pour-larthrose-du-genou-une-solution-efficace/",
+        "visitsCount": "27"
+      },
+      {
+        "url": "https://exosquelette.fr/blog/",
+        "visitsCount": "25"
+      },
+      {
+        "url": "https://exosquelette.fr/ou-acheter-un-exosquelette-en-france/",
+        "visitsCount": "25"
+      },
+      {
+        "url": "https://exosquelette.fr/produit/dnsys-x1/",
+        "visitsCount": "25"
+      },
+      {
+        "url": "https://exosquelette.fr/differences-entre-un-exosquelette-passif-et-un-exosquelette-actif/",
+        "visitsCount": "22"
+      },
+      {
+        "url": "https://exosquelette.fr/produit/ultra-x-hypershell/",
+        "visitsCount": "21"
+      }
+    ]
+  }
+]

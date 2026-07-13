@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier analytique · exosquelette.fr · Microsoft Clarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F4EE;
+    --paper-2:#EEE9DE;
+    --paper-3:#E6E0D2;
+    --ink:#1C1B19;
+    --ink-soft:#56514A;
+    --ink-faint:#8C857A;
+    --line:#DAD2C2;
+    --line-soft:#E7E0D2;
+    --accent:#C2401F;        /* single sharp accent — vermillion-rust */
+    --accent-deep:#9A2F14;
+    --accent-soft:#E3A88F;
+    --accent-wash:#F2E1D6;
+    --good:#3D6A4E;
+    --warn:#B8761E;
+    --card:#FFFEFB;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+    --sans:'Hanken Grotesk',-apple-system,sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{background:var(--paper-2);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;padding:32px 0 64px}
+
+  /* A4 sheet */
+  .doc{
+    max-width:820px;margin:0 auto;background:var(--paper);
+    box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -28px rgba(28,27,25,.28);
+    padding:0 60px 56px;
+  }
+
+  /* ─── Masthead ─── */
+  .masthead{padding:52px 0 20px;border-bottom:2.5px solid var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .masthead h1{font-family:var(--serif);font-weight:600;font-size:52px;line-height:.98;letter-spacing:-.02em}
+  .masthead h1 em{font-style:italic;font-weight:400;color:var(--ink-soft)}
+  .masthead .tagline{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-soft);margin-top:14px}
+  .mast-meta{display:flex;gap:0;margin-top:26px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.02em}
+  .mast-meta div{padding-right:24px;margin-right:24px;border-right:1px solid var(--line)}
+  .mast-meta div:last-child{border:none}
+  .mast-meta b{color:var(--ink);display:block;font-weight:600;margin-top:3px;font-size:12px}
+
+  /* ─── Section ─── */
+  section{padding:42px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:27px;letter-spacing:-.01em;line-height:1}
+  .sec-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 26px 30px}
+
+  /* ─── Callout ─── */
+  .callout{border-left:3px solid var(--accent);background:var(--card);padding:15px 20px;margin-top:22px;font-size:13.5px;color:var(--ink-soft);line-height:1.62}
+  .callout b{color:var(--ink);font-weight:600}
+  .callout .lead{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+
+  /* ─── KPI cards ─── */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--card)}
+  .kpi{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kpi:nth-child(3n){border-right:none}
+  .kpi:nth-last-child(-n+3){border-bottom:none}
+  .kpi .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:10px}
+  .kpi .v{font-family:var(--mono);font-weight:600;font-size:34px;line-height:1;letter-spacing:-.02em}
+  .kpi .v small{font-size:15px;color:var(--ink-soft);font-weight:500}
+  .kpi .n{font-size:11.5px;color:var(--ink-soft);margin-top:9px;line-height:1.4}
+  .kpi .n b{color:var(--accent);font-weight:600}
+
+  /* ─── Panels & grids ─── */
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .g2-asym{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+  .panel{border:1px solid var(--line);background:var(--card);padding:22px 24px 26px}
+  .ptitle{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .ptitle .tot{color:var(--ink-faint);letter-spacing:.03em}
+  .pcap{font-size:11.5px;color:var(--ink-faint);margin-bottom:18px}
+
+  /* ─── Bars ─── */
+  .bars{display:flex;flex-direction:column;gap:11px}
+  .br{display:grid;grid-template-columns:96px 1fr 42px;align-items:center;gap:12px}
+  .br.w{grid-template-columns:118px 1fr 42px}
+  .blab{font-size:12px;color:var(--ink-soft);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btrack{height:16px;background:var(--paper-2);position:relative;overflow:hidden}
+  .bfill{height:100%;background:var(--accent)}
+  .bfill.m{background:var(--accent-soft)}
+  .bfill.g{background:var(--ink-faint);opacity:.55}
+  .bval{font-family:var(--mono);font-size:12px;font-weight:500;text-align:right}
+
+  /* ─── Segmented bar ─── */
+  .seg{display:flex;height:40px;border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+  .seg div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden}
+  .leg{display:flex;gap:20px;flex-wrap:wrap}
+  .leg div{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-soft)}
+  .leg i{width:10px;height:10px;border-radius:2px}
+
+  /* ─── France hero ─── */
+  .fr-hero{border:1px solid var(--accent-soft);background:var(--accent-wash);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .fr-hero .l{font-family:var(--serif);font-size:22px;font-weight:600}
+  .fr-hero .l small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:4px;font-weight:400}
+  .fr-hero .r{font-family:var(--mono);font-size:40px;font-weight:600;color:var(--accent);letter-spacing:-.02em}
+  .fr-hero .r small{font-size:15px;color:var(--ink-soft)}
+
+  /* ─── Tables ─── */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  thead th{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);text-align:left;font-weight:600;padding:0 0 10px;border-bottom:1.5px solid var(--ink)}
+  thead th.num{text-align:right}
+  tbody td{padding:10px 0;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  td.rk{font-family:var(--mono);color:var(--ink-faint);width:24px;font-size:11px}
+  td.pth{color:var(--ink);font-family:var(--mono);font-size:11px;word-break:break-word}
+  td.pth .d{color:var(--ink-faint)}
+  td.ttl{color:var(--ink)}
+  td.num{text-align:right;font-family:var(--mono);font-weight:600;color:var(--ink);width:52px}
+  td.mb{width:96px;padding-left:14px}
+  .mbt{height:7px;background:var(--paper-2)}
+  .mbf{height:100%;background:var(--accent)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;background:var(--paper-2);color:var(--ink-soft);margin-left:5px}
+  .pill.a{background:var(--accent-wash);color:var(--accent);font-weight:600}
+
+  /* ─── Funnel ─── */
+  .funnel{display:flex;align-items:stretch;gap:8px;margin-bottom:6px}
+  .fstep{flex:1;border:1px solid var(--line);background:var(--card);padding:16px 14px;text-align:center;position:relative}
+  .fstep .fv{font-family:var(--mono);font-size:26px;font-weight:600;line-height:1}
+  .fstep .fl{font-size:11px;color:var(--ink-soft);margin-top:7px;line-height:1.3}
+  .fstep .fp{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);margin-top:4px}
+  .fstep.crit{border-color:var(--accent);background:var(--accent-wash)}
+  .fstep.crit .fv{color:var(--accent)}
+  .farrow{display:flex;align-items:center;color:var(--ink-faint);font-family:var(--mono);font-size:13px}
+
+  /* ─── UX cards ─── */
+  .ux{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .uxc{border:1px solid var(--line);background:var(--card);padding:17px 18px}
+  .uxc .uxl{font-size:12px;color:var(--ink-soft);margin-bottom:11px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .uxc .uxv{font-family:var(--mono);font-size:27px;font-weight:600;line-height:1}
+  .uxc .uxv small{font-size:13px;color:var(--ink-faint)}
+  .uxc .uxs{font-size:10.5px;color:var(--ink-faint);margin-top:7px;font-family:var(--mono)}
+
+  /* ─── Gap panel ─── */
+  .gap{border:1.5px dashed var(--accent-soft);background:var(--card);padding:24px 26px}
+  .gap-badge{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-soft);padding:3px 9px;margin-bottom:14px}
+  .gap h3{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:8px}
+  .gap p{font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:12px}
+  .gap ol,.gap ul{margin:8px 0 14px 0;padding-left:20px;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+  .gap .sub{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:14px 0 6px}
+
+  /* ─── Reco table ─── */
+  .reco thead th{border-bottom:2.5px solid var(--ink);padding-bottom:12px}
+  .reco td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft);font-size:13px;line-height:1.5}
+  .reco td.rn{font-family:var(--mono);font-weight:600;color:var(--ink);width:26px}
+  .reco td.fix{color:var(--ink);font-weight:600;width:230px}
+  .reco td.fix small{display:block;font-weight:400;color:var(--ink-faint);font-family:var(--mono);font-size:10px;margin-top:4px;letter-spacing:.04em}
+  .prio{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.05em;padding:3px 8px;white-space:nowrap;border-radius:2px}
+  .prio.p0{background:var(--accent);color:#fff}
+  .prio.p1{background:var(--accent-wash);color:var(--accent-deep);border:1px solid var(--accent-soft)}
+  .prio.p2{background:var(--paper-3);color:var(--ink-soft)}
+  .prio.p3{background:var(--paper-2);color:var(--ink-faint)}
+
+  /* ─── Footer ─── */
+  footer{border-top:2.5px solid var(--ink);margin-top:48px;padding-top:20px;display:flex;justify-content:space-between;gap:24px;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);line-height:1.7}
+  footer b{color:var(--ink-soft)}
+  .caveats{max-width:480px}
+  .caveats li{list-style:none;padding-left:16px;position:relative;margin-bottom:5px}
+  .caveats li:before{content:'—';position:absolute;left:0;color:var(--accent)}
+
+  /* ─── Print A4 ─── */
+  @page{size:A4;margin:14mm}
+  @media print{
+    body{background:#fff;padding:0}
+    .doc{box-shadow:none;max-width:none;padding:0;margin:0}
+    .page-break{break-before:page}
+    section{padding:24px 0 4px;break-inside:avoid}
+    .panel,.kpis,.uxc,.fr-hero,.gap{break-inside:avoid}
+    .reco tr{break-inside:avoid}
+  }
+  @media (max-width:760px){
+    .doc{padding:0 22px 40px}
+    .g2,.g2-asym,.ux,.kpis{grid-template-columns:1fr}
+    .kpi{border-right:none}
+    .mast-meta{flex-wrap:wrap;gap:10px 0}
+    .funnel{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ════════ MASTHEAD ════════ -->
+  <header class="masthead">
+    <div class="eyebrow">Dossier analytique comportemental</div>
+    <h1>exosquelette<em>.fr</em></h1>
+    <div class="tagline">Le spécialiste français des exosquelettes — lecture du comportement visiteur &amp; plan de correctifs.</div>
+    <div class="mast-meta">
+      <div>Source<b>Microsoft Clarity</b></div>
+      <div>Fenêtre<b>3 derniers jours</b></div>
+      <div>Émis le<b>29 mai 2026</b></div>
+      <div>Sessions<b>1 013</b></div>
+      <div>Marché<b>France 86.8%</b></div>
+    </div>
+  </header>
+
+  <!-- ════════ 01 · OVERVIEW ════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Vue d'ensemble</h2></div>
+    <div class="sec-sub">Overview &amp; engagement</div>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Sessions</div><div class="v">1 013</div><div class="n"><b>19</b> sessions bot exclues</div></div>
+      <div class="kpi"><div class="lab">Utilisateurs uniques</div><div class="v">1 045</div><div class="n">≈ 1.03 session / utilisateur</div></div>
+      <div class="kpi"><div class="lab">Pages / session</div><div class="v">1.03</div><div class="n">navigation quasi mono-page</div></div>
+      <div class="kpi"><div class="lab">Profondeur de scroll</div><div class="v">40.7<small>%</small></div><div class="n">moyenne par page</div></div>
+      <div class="kpi"><div class="lab">Temps moyen / session</div><div class="v">121<small>s</small></div><div class="n">≈ 2 min 01 s</div></div>
+      <div class="kpi"><div class="lab">Temps actif / session</div><div class="v">51<small>s</small></div><div class="n"><b>42%</b> réellement engagé</div></div>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir</span>
+      Trafic propre (<b>98 % humain</b>) et très franco-français, mais une consommation « one-shot » : ~1 page par session,
+      40 % de scroll. Le verrou n'est pas l'acquisition — c'est la <b>profondeur d'engagement</b> et le passage d'une page à la suivante.
+    </div>
+  </section>
+
+  <!-- ════════ 02 · AUDIENCE ════════ -->
+  <section class="page-break">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Audience &amp; matériel</h2></div>
+    <div class="sec-sub">Device · OS · browser</div>
+
+    <div class="panel" style="margin-bottom:26px">
+      <div class="ptitle">Répartition par appareil <span class="tot">n = 1 013</span></div>
+      <div class="pcap">Le PC reste majoritaire — atypique en 2026, signe d'une audience « recherche / comparaison au bureau ».</div>
+      <div class="seg">
+        <div style="width:59.3%;background:var(--accent)">PC · 601 · 59.3%</div>
+        <div style="width:37.9%;background:var(--ink)">Mobile · 384 · 37.9%</div>
+        <div style="width:2.8%;background:var(--ink-faint)"></div>
+      </div>
+      <div class="leg">
+        <div><i style="background:var(--accent)"></i>PC — 601</div>
+        <div><i style="background:var(--ink)"></i>Mobile — 384</div>
+        <div><i style="background:var(--ink-faint)"></i>Tablette — 28</div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div class="panel">
+        <div class="ptitle">Système d'exploitation <span class="tot">top 6</span></div>
+        <div class="pcap">par sessions</div>
+        <div class="bars">
+          <div class="br"><div class="blab">Windows</div><div class="btrack"><div class="bfill" style="width:100%"></div></div><div class="bval">426</div></div>
+          <div class="br"><div class="blab">Android</div><div class="btrack"><div class="bfill" style="width:71.4%"></div></div><div class="bval">304</div></div>
+          <div class="br"><div class="blab">iOS</div><div class="btrack"><div class="bfill" style="width:25.4%"></div></div><div class="bval">108</div></div>
+          <div class="br"><div class="blab">Linux</div><div class="btrack"><div class="bfill" style="width:24.4%"></div></div><div class="bval">104</div></div>
+          <div class="br"><div class="blab">macOS</div><div class="btrack"><div class="bfill m" style="width:12.9%"></div></div><div class="bval">55</div></div>
+          <div class="br"><div class="blab">ChromeOS</div><div class="btrack"><div class="bfill m" style="width:3.8%"></div></div><div class="bval">16</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">Navigateur <span class="tot">top 10</span></div>
+        <div class="pcap">par sessions</div>
+        <div class="bars">
+          <div class="br"><div class="blab">Chrome</div><div class="btrack"><div class="bfill" style="width:100%"></div></div><div class="bval">429</div></div>
+          <div class="br"><div class="blab">Chrome Mob.</div><div class="btrack"><div class="bfill" style="width:54.5%"></div></div><div class="bval">234</div></div>
+          <div class="br"><div class="blab">Edge</div><div class="btrack"><div class="bfill" style="width:29.1%"></div></div><div class="bval">125</div></div>
+          <div class="br"><div class="blab">Samsung Int.</div><div class="btrack"><div class="bfill" style="width:15.9%"></div></div><div class="bval">68</div></div>
+          <div class="br"><div class="blab">Mobile Safari</div><div class="btrack"><div class="bfill" style="width:15.4%"></div></div><div class="bval">66</div></div>
+          <div class="br"><div class="blab">Safari</div><div class="btrack"><div class="bfill m" style="width:7%"></div></div><div class="bval">30</div></div>
+          <div class="br"><div class="blab">Google App</div><div class="btrack"><div class="bfill m" style="width:4.7%"></div></div><div class="bval">20</div></div>
+          <div class="br"><div class="blab">Firefox</div><div class="btrack"><div class="bfill m" style="width:3.5%"></div></div><div class="bval">15</div></div>
+          <div class="br"><div class="blab">Firefox Mob.</div><div class="btrack"><div class="bfill m" style="width:3%"></div></div><div class="bval">13</div></div>
+          <div class="br"><div class="blab">Opera</div><div class="btrack"><div class="bfill m" style="width:2.6%"></div></div><div class="bval">11</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir</span>
+      <b>Edge pèse 125 sessions</b> (3ᵉ navigateur) — souvent oublié en QA. <b>Linux à 104 (10 %)</b> est anormalement élevé
+      pour un site grand public : à surveiller comme trafic technique / semi-bot.
+    </div>
+  </section>
+
+  <!-- ════════ 03 · GEOGRAPHY ════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Géographie</h2></div>
+    <div class="sec-sub">Sessions by country</div>
+    <div class="fr-hero">
+      <div class="l">France <small>marché principal</small></div>
+      <div class="r">879 <small>· 86.8%</small></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Hors France <span class="tot">échelle relative au max — Belgique = 28</span></div>
+      <div class="pcap">Barres remises à l'échelle hors France, sinon réduites à des slivers d'1 px.</div>
+      <div class="bars">
+        <div class="br w"><div class="blab">Belgique</div><div class="btrack"><div class="bfill" style="width:100%"></div></div><div class="bval">28</div></div>
+        <div class="br w"><div class="blab">Pays-Bas</div><div class="btrack"><div class="bfill" style="width:92.9%"></div></div><div class="bval">26</div></div>
+        <div class="br w"><div class="blab">Espagne</div><div class="btrack"><div class="bfill" style="width:71.4%"></div></div><div class="bval">20</div></div>
+        <div class="br w"><div class="blab">Portugal</div><div class="btrack"><div class="bfill" style="width:57.1%"></div></div><div class="bval">16</div></div>
+        <div class="br w"><div class="blab">Canada</div><div class="btrack"><div class="bfill m" style="width:39.3%"></div></div><div class="bval">11</div></div>
+        <div class="br w"><div class="blab">Réunion</div><div class="btrack"><div class="bfill m" style="width:21.4%"></div></div><div class="bval">6</div></div>
+        <div class="br w"><div class="blab">Suisse</div><div class="btrack"><div class="bfill m" style="width:21.4%"></div></div><div class="bval">6</div></div>
+        <div class="br w"><div class="blab">Luxembourg</div><div class="btrack"><div class="bfill m" style="width:10.7%"></div></div><div class="bval">3</div></div>
+        <div class="br w"><div class="blab">Chili</div><div class="btrack"><div class="bfill m" style="width:10.7%"></div></div><div class="bval">3</div></div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir</span>
+      Site mono-marché. Tout effort SEO/contenu doit rester <b>franco-français</b> ; la traîne francophone (Belgique, Suisse, Luxembourg, Réunion, Canada) cumule ~50 sessions et ne justifie pas d'internationalisation à ce stade.
+    </div>
+  </section>
+
+  <!-- ════════ 04 · ACQUISITION ════════ -->
+  <section class="page-break">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Acquisition</h2></div>
+    <div class="sec-sub">Traffic sources (internal navigation excluded)</div>
+    <div class="seg" style="height:44px">
+      <div style="width:93.8%;background:var(--ink)">Navigation interne · exosquelette.fr · 960 · 93.8%</div>
+      <div style="width:6.2%;background:var(--accent)">Externe · 64</div>
+    </div>
+    <div class="pcap" style="margin-bottom:24px">La grande majorité des « referrers » sont des pages internes (maillage, pas acquisition). L'entrée externe réelle est faible mais qualitativement parlante.</div>
+    <div class="g2-asym">
+      <div class="panel">
+        <div class="ptitle">Sources externes <span class="tot">hors interne · n = 64</span></div>
+        <div class="pcap">par sessions</div>
+        <div class="bars">
+          <div class="br"><div class="blab">Google</div><div class="btrack"><div class="bfill" style="width:100%"></div></div><div class="bval">39</div></div>
+          <div class="br"><div class="blab">Direct / aucun</div><div class="btrack"><div class="bfill" style="width:41%"></div></div><div class="bval">16</div></div>
+          <div class="br"><div class="blab">Bing</div><div class="btrack"><div class="bfill m" style="width:12.8%"></div></div><div class="bval">5</div></div>
+          <div class="br"><div class="blab">Qwant</div><div class="btrack"><div class="bfill m" style="width:5.1%"></div></div><div class="bval">2</div></div>
+          <div class="br"><div class="blab">ChatGPT</div><div class="btrack"><div class="bfill g" style="width:5.1%"></div></div><div class="bval">2</div></div>
+        </div>
+      </div>
+      <div class="panel" style="background:var(--accent-wash);border-color:var(--accent-soft)">
+        <div class="ptitle" style="color:var(--accent)">Signal émergent</div>
+        <div style="font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.1;margin:8px 0 12px">2 sessions<br>via <em style="font-style:italic">ChatGPT</em></div>
+        <div style="font-size:12px;color:var(--ink-soft);line-height:1.55">Première trace de trafic référé par un LLM. Volume négligeable, mais canal à instrumenter dès maintenant (contenu factuel, comparatifs structurés, citations).</div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir</span>
+      Dépendance quasi-totale au <b>SEO Google</b> pour l'entrée externe. La robustesse du référencement (contenu blog + comparatif) est l'actif n°1 — et le principal risque s'il décroche.
+    </div>
+  </section>
+
+  <!-- ════════ 05 · CONTENT & FUNNEL ════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Contenu &amp; entonnoir</h2></div>
+    <div class="sec-sub">Top pages · entry points · lead-gen funnel</div>
+
+    <div class="g2" style="margin-bottom:26px">
+      <div class="panel">
+        <div class="ptitle">Pages les plus vues <span class="tot">par visites</span></div>
+        <div class="pcap">&nbsp;</div>
+        <table>
+          <thead><tr><th></th><th>Page</th><th class="num">Vues</th></tr></thead>
+          <tbody>
+            <tr><td class="rk">01</td><td class="pth"><span class="d">/</span>comparatif-exosquelette/</td><td class="num">110</td></tr>
+            <tr><td class="rk">02</td><td class="pth"><span class="d">/</span> (accueil)</td><td class="num">64</td></tr>
+            <tr><td class="rk">03</td><td class="pth"><span class="d">/</span>combien-coute-…-2025/</td><td class="num">38</td></tr>
+            <tr><td class="rk">04</td><td class="pth"><span class="d">/</span>…-personnes-agees-…/</td><td class="num">31</td></tr>
+            <tr><td class="rk">05</td><td class="pth"><span class="d">/</span>…-arthrose-du-genou-…/</td><td class="num">27</td></tr>
+            <tr><td class="rk">06</td><td class="pth"><span class="d">/</span>blog/</td><td class="num">25</td></tr>
+            <tr><td class="rk">07</td><td class="pth"><span class="d">/</span>ou-acheter-…-france/</td><td class="num">25</td></tr>
+            <tr><td class="rk">08</td><td class="pth"><span class="d">/</span>produit/dnsys-x1/</td><td class="num">25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="ptitle">Titres de page <span class="tot">par sessions</span></div>
+        <div class="pcap">&nbsp;</div>
+        <table>
+          <thead><tr><th>Titre</th><th class="num">Sess.</th></tr></thead>
+          <tbody>
+            <tr><td class="ttl">Comparatif Exosquelette</td><td class="num">105</td></tr>
+            <tr><td class="ttl">Le spécialiste français</td><td class="num">44</td></tr>
+            <tr><td class="ttl">Coût d'un exosquelette : prix 2026</td><td class="num">38</td></tr>
+            <tr><td class="ttl">Exosquelettes — personnes âgées</td><td class="num">31</td></tr>
+            <tr><td class="ttl">Blog Exosquelette.fr</td><td class="num">26</td></tr>
+            <tr><td class="ttl">Arthrose du genou : efficace ?</td><td class="num">25</td></tr>
+            <tr><td class="ttl">Acheter un exosquelette en France</td><td class="num">25</td></tr>
+            <tr><td class="ttl">Dnsys X1 : le futur du mouvement</td><td class="num">24</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">Entonnoir lead-gen <span class="tot">sessions sur 3 jours · priorité funnel</span></div>
+      <div class="pcap">SEO / blog → comparatif → fiches produit → contact. La fuite se situe au passage produit → contact.</div>
+      <div class="funnel">
+        <div class="fstep"><div class="fv">107</div><div class="fl">Comparatif</div><div class="fp">14 variantes d'URL</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="fv">393</div><div class="fl">Fiches produit</div><div class="fp">66 produits · scroll ~20%</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep"><div class="fv">36</div><div class="fl">Catégories</div><div class="fp">5 catégories</div></div>
+        <div class="farrow">→</div>
+        <div class="fstep crit"><div class="fv">14</div><div class="fl">Nous contacter</div><div class="fp">1 page / session</div></div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir — verrou principal</span>
+      <b>393 sessions sur les fiches produit, mais seulement 14 sur « nous-contacter ».</b> Les produits sont le cœur de l'engagement,
+      pourtant le scroll y plafonne à <b>17–28 %</b> : les visiteurs survolent puis repartent sans chemin de conversion clair.
+      C'est le point de fuite n°1 du tunnel lead-gen.
+    </div>
+  </section>
+
+  <!-- ════════ 06 · EXPERIENCE QUALITY ════════ -->
+  <section class="page-break">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Qualité d'expérience</h2></div>
+    <div class="sec-sub">Friction &amp; error signals — site-wide + per URL</div>
+    <div class="ux" style="margin-bottom:24px">
+      <div class="uxc"><div class="uxl"><span class="dot" style="background:var(--accent)"></span>Dead clicks</div><div class="uxv">4.64<small>%</small></div><div class="uxs">83 clics · 48 pages</div></div>
+      <div class="uxc"><div class="uxl"><span class="dot" style="background:var(--warn)"></span>Rage clicks</div><div class="uxv">0.1<small>%</small></div><div class="uxs">1 occurrence</div></div>
+      <div class="uxc"><div class="uxl"><span class="dot" style="background:var(--warn)"></span>Erreurs script</div><div class="uxv">0.1<small>%</small></div><div class="uxs">1 occurrence</div></div>
+      <div class="uxc"><div class="uxl"><span class="dot" style="background:var(--good)"></span>Excessive scroll</div><div class="uxv">0<small>%</small></div><div class="uxs">aucun signal</div></div>
+      <div class="uxc"><div class="uxl"><span class="dot" style="background:var(--good)"></span>Quickback clicks</div><div class="uxv">0<small>%</small></div><div class="uxs">aucun retour rapide</div></div>
+      <div class="uxc"><div class="uxl"><span class="dot" style="background:var(--good)"></span>Error clicks</div><div class="uxv">0<small>%</small></div><div class="uxs">aucun signal</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle">Dead clicks par URL <span class="tot">top 7 / 33 URLs concernées</span></div>
+      <div class="pcap">Clics sur des éléments non-interactifs — l'utilisateur croit pouvoir cliquer, rien ne se passe.</div>
+      <table>
+        <thead><tr><th>URL</th><th class="num">Clics</th><th></th></tr></thead>
+        <tbody>
+          <tr><td class="pth"><span class="d">/</span>produit/ascentiz-h1-ultra/ <span class="pill a">produit</span></td><td class="num">9</td><td class="mb"><div class="mbt"><div class="mbf" style="width:100%"></div></div></td></tr>
+          <tr><td class="pth"><span class="d">/</span>ou-acheter-…-en-france/</td><td class="num">8</td><td class="mb"><div class="mbt"><div class="mbf" style="width:89%"></div></div></td></tr>
+          <tr><td class="pth"><span class="d">/</span>produit/exia-…-levage/ <span class="pill a">produit</span></td><td class="num">6</td><td class="mb"><div class="mbt"><div class="mbf" style="width:67%"></div></div></td></tr>
+          <tr><td class="pth"><span class="d">/</span>produit/hilti-exo-01/ <span class="pill a">produit</span></td><td class="num">6</td><td class="mb"><div class="mbt"><div class="mbf" style="width:67%"></div></div></td></tr>
+          <tr><td class="pth"><span class="d">/</span>comparatif-exosquelette/ <span class="pill">hub</span></td><td class="num">5</td><td class="mb"><div class="mbt"><div class="mbf" style="width:56%"></div></div></td></tr>
+          <tr><td class="pth"><span class="d">/</span>avis-marque-dexosquelettes/</td><td class="num">4</td><td class="mb"><div class="mbt"><div class="mbf" style="width:44%"></div></div></td></tr>
+          <tr><td class="pth"><span class="d">/</span>…-manutention-…/</td><td class="num">3</td><td class="mb"><div class="mbt"><div class="mbf" style="width:33%"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir + recoupement structure</span>
+      Le dead click se concentre sur les <b>fiches produit</b> (préfixe <span style="font-family:var(--mono);font-size:11px">/produit/</span> = WooCommerce).
+      Cause probable : <b>galerie / image produit non cliquable</b> (pas de zoom), lignes de specs ou logos de marque qui « semblent » interactifs.
+      Le seul <b>rage click</b> du site est sur le hub <span style="font-family:var(--mono);font-size:11px">/comparatif-exosquelette/</span> — élément du tableau perçu comme cliquable mais inerte.
+    </div>
+  </section>
+
+  <!-- ════════ 07 · CROSSTABS ════════ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Croisements dimensionnels</h2></div>
+    <div class="sec-sub">Country × device · OS × browser</div>
+    <div class="g2">
+      <div class="panel">
+        <div class="ptitle">Pays × Appareil <span class="tot">top 8 / 37</span></div>
+        <div class="pcap">par sessions</div>
+        <table>
+          <thead><tr><th>Segment</th><th class="num">Sess.</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pth">France <span class="pill a">PC</span></td><td class="num">527</td><td class="mb"><div class="mbt"><div class="mbf" style="width:100%"></div></div></td></tr>
+            <tr><td class="pth">France <span class="pill">Mobile</span></td><td class="num">331</td><td class="mb"><div class="mbt"><div class="mbf" style="width:62.8%"></div></div></td></tr>
+            <tr><td class="pth">Pays-Bas <span class="pill a">PC</span></td><td class="num">25</td><td class="mb"><div class="mbt"><div class="mbf" style="width:4.7%"></div></div></td></tr>
+            <tr><td class="pth">Espagne <span class="pill">Mobile</span></td><td class="num">20</td><td class="mb"><div class="mbt"><div class="mbf" style="width:3.8%"></div></div></td></tr>
+            <tr><td class="pth">France <span class="pill">Tablette</span></td><td class="num">19</td><td class="mb"><div class="mbt"><div class="mbf" style="width:3.6%"></div></div></td></tr>
+            <tr><td class="pth">Portugal <span class="pill a">PC</span></td><td class="num">16</td><td class="mb"><div class="mbt"><div class="mbf" style="width:3%"></div></div></td></tr>
+            <tr><td class="pth">Belgique <span class="pill">Mobile</span></td><td class="num">14</td><td class="mb"><div class="mbt"><div class="mbf" style="width:2.7%"></div></div></td></tr>
+            <tr><td class="pth">Belgique <span class="pill a">PC</span></td><td class="num">12</td><td class="mb"><div class="mbt"><div class="mbf" style="width:2.3%"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="ptitle">OS × Navigateur <span class="tot">top 8 / 23</span></div>
+        <div class="pcap">par sessions</div>
+        <table>
+          <thead><tr><th>Segment</th><th class="num">Sess.</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="pth">Windows · Chrome</td><td class="num">276</td><td class="mb"><div class="mbt"><div class="mbf" style="width:100%"></div></div></td></tr>
+            <tr><td class="pth">Android · Chrome Mob.</td><td class="num">214</td><td class="mb"><div class="mbt"><div class="mbf" style="width:77.5%"></div></div></td></tr>
+            <tr><td class="pth">Windows · Edge</td><td class="num">125</td><td class="mb"><div class="mbt"><div class="mbf" style="width:45.3%"></div></div></td></tr>
+            <tr><td class="pth">Linux · Chrome</td><td class="num">102</td><td class="mb"><div class="mbt"><div class="mbf" style="width:37%"></div></div></td></tr>
+            <tr><td class="pth">iOS · Mobile Safari</td><td class="num">66</td><td class="mb"><div class="mbt"><div class="mbf" style="width:23.9%"></div></div></td></tr>
+            <tr><td class="pth">Android · Samsung</td><td class="num">66</td><td class="mb"><div class="mbt"><div class="mbf" style="width:23.9%"></div></div></td></tr>
+            <tr><td class="pth">macOS · Safari</td><td class="num">30</td><td class="mb"><div class="mbt"><div class="mbf" style="width:10.9%"></div></div></td></tr>
+            <tr><td class="pth">macOS · Chrome</td><td class="num">24</td><td class="mb"><div class="mbt"><div class="mbf" style="width:8.7%"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="lead">À retenir</span>
+      Le couple <b>Windows + PC</b> domine (recherche au bureau). <b>Edge/Windows (125)</b> mérite un passage QA dédié sur le comparatif et les fiches produit. Côté mobile, <b>Android (Chrome + Samsung Internet)</b> prime largement sur iOS — prioriser ces moteurs pour les tests mobiles.
+    </div>
+  </section>
+
+  <!-- ════════ 08 · PROBLEM SESSIONS (GAP) ════════ -->
+  <section class="page-break">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Sessions à problème</h2></div>
+    <div class="sec-sub">Problem session recordings — data unavailable</div>
+    <div class="gap">
+      <span class="gap-badge">⚠ Données indisponibles — non inventées</span>
+      <h3>Les enregistrements de session ne sont pas exposés par l'API</h3>
+      <p>
+        La seule API publique de Microsoft Clarity est la <b>Data Export API</b> (métriques agrégées, ≤ 3 jours). Elle
+        <b>n'expose aucun enregistrement de session ni lien de replay</b> ; le jeton fourni est limité au périmètre
+        <span style="font-family:var(--mono);font-size:11px">Data.Export</span>. Le serveur MCP
+        <span style="font-family:var(--mono);font-size:11px">@microsoft/clarity-mcp-server</span> s'appuie sur cette même API et
+        ne fournit donc pas de fonction <span style="font-family:var(--mono);font-size:11px">list-session-recordings</span>.
+        Aucun lien de session n'a été inventé.
+      </p>
+      <div class="sub">Récupération manuelle (tableau de bord Clarity, 5 min)</div>
+      <ol>
+        <li>Ouvrir Clarity → <b>Recordings</b> sur le projet <span style="font-family:var(--mono);font-size:11px">3317084221943226</span>.</li>
+        <li>Filtre <b>Pages</b> = <span style="font-family:var(--mono);font-size:11px">/nous-contacter</span>, <span style="font-family:var(--mono);font-size:11px">/comparatif-exosquelette</span>, <span style="font-family:var(--mono);font-size:11px">/produit/*</span>.</li>
+        <li>Filtre <b>Quickfilters</b> = « JavaScript errors » et « Rage clicks / Dead clicks ».</li>
+        <li>Copier les liens de partage des 5–10 sessions les plus parlantes → me les transmettre pour intégration dans ce §08.</li>
+      </ol>
+      <div class="sub">À défaut — hypothèses de friction recoupées sur la donnée agrégée</div>
+      <ul>
+        <li><b>/produit/ascentiz-h1-ultra/</b> — 9 dead clicks + scroll 24 % : galerie image non cliquable et/ou CTA manquant au-dessus de la ligne de flottaison.</li>
+        <li><b>/comparatif-exosquelette/</b> — 5 dead clicks + le seul rage click : cellules/colonnes du tableau perçues comme cliquables mais inertes.</li>
+        <li><b>/categorie-produit/sport-loisir/</b> — 1 erreur JavaScript : à rejouer pour confirmer un script bloquant le rendu de la catégorie.</li>
+        <li><b>/nous-contacter/</b> — 14 sessions, 1 page/session : vérifier que le formulaire se soumet (pas d'erreur silencieuse) et qu'un CTA y mène depuis les fiches produit.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════════ 09 · RECOMMENDATIONS ════════ -->
+  <section class="page-break">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Recommandations priorisées</h2></div>
+    <div class="sec-sub">Prioritized fix list — correctif · raison · priorité</div>
+    <table class="reco">
+      <thead><tr><th class="rn">#</th><th>Correctif</th><th>Raison (liée à la donnée Clarity)</th><th class="num">Priorité</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rn">1</td>
+          <td class="fix">CTA « Devis / Contact » proéminent sur les fiches produit<small>template WooCommerce single-product</small></td>
+          <td>393 sessions produit → <b>14</b> seulement sur /nous-contacter. Aucun chemin de conversion clair depuis le cœur de l'engagement.</td>
+          <td class="num"><span class="prio p0">P0</span></td>
+        </tr>
+        <tr>
+          <td class="rn">2</td>
+          <td class="fix">Rendre cliquables les éléments produit qui le paraissent<small>galerie / zoom image · lignes de specs</small></td>
+          <td>Dead clicks concentrés sur /produit/* : ascentiz <b>9</b>, exia <b>6</b>, hilti <b>6</b> — 33 URLs concernées. Frustration silencieuse.</td>
+          <td class="num"><span class="prio p0">P0</span></td>
+        </tr>
+        <tr>
+          <td class="rn">3</td>
+          <td class="fix">Canoniser le comparatif + fiabiliser le tableau<small>rel=canonical sur ?orderby · interactivité</small></td>
+          <td>14 variantes d'URL (params de tri) diluent SEO &amp; analytics ; scroll 19 % ; <b>seul rage click</b> du site sur ce hub n°1.</td>
+          <td class="num"><span class="prio p1">P1</span></td>
+        </tr>
+        <tr>
+          <td class="rn">4</td>
+          <td class="fix">Remonter prix &amp; CTA above-the-fold sur les fiches produit<small>réduire le hero · specs plus haut</small></td>
+          <td>Scroll produit 17–28 % (ascentiz 24 %, hal 17 %, vigx 20 %) : l'info de décision est trop bas, jamais atteinte.</td>
+          <td class="num"><span class="prio p1">P1</span></td>
+        </tr>
+        <tr>
+          <td class="rn">5</td>
+          <td class="fix">QA mobile du CTA produit &amp; du tableau comparatif<small>Android Chrome / Samsung en priorité</small></td>
+          <td>Mobile = 38 % des sessions (331 FR) ; Android domine iOS. Le funnel ci-dessus doit tenir sur petit écran.</td>
+          <td class="num"><span class="prio p2">P2</span></td>
+        </tr>
+        <tr>
+          <td class="rn">6</td>
+          <td class="fix">Passage QA Edge / Windows<small>rendu comparatif + fiches</small></td>
+          <td>Edge/Windows = 125 sessions (3ᵉ combo OS×nav), navigateur souvent ignoré en recette.</td>
+          <td class="num"><span class="prio p2">P2</span></td>
+        </tr>
+        <tr>
+          <td class="rn">7</td>
+          <td class="fix">Instrumenter le canal LLM (ChatGPT)<small>UTM · contenu factuel structuré</small></td>
+          <td>2 sessions référées par ChatGPT — signal émergent à capter avant qu'il ne grossisse.</td>
+          <td class="num"><span class="prio p2">P2</span></td>
+        </tr>
+        <tr>
+          <td class="rn">8</td>
+          <td class="fix">Corriger l'erreur JS de la catégorie sport-loisir<small>/categorie-produit/sport-loisir/</small></td>
+          <td>1 erreur script localisée ; faible volume mais correction peu coûteuse.</td>
+          <td class="num"><span class="prio p3">P3</span></td>
+        </tr>
+        <tr>
+          <td class="rn">9</td>
+          <td class="fix">Surveiller le trafic Linux &amp; l'hygiène bot<small>filtrage / segmentation</small></td>
+          <td>Linux à 10 % (104 sessions) anormal pour un site grand public — possible trafic non-humain à isoler.</td>
+          <td class="num"><span class="prio p3">P3</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="lead">Séquence recommandée</span>
+      Attaquer <b>P0 #1 &amp; #2</b> d'abord (fiches produit) : c'est là que se trouve le volume engagé <em>et</em> la fuite de conversion.
+      Puis <b>P1 #3 &amp; #4</b> sur le hub comparatif et la lisibilité produit. Le reste est de l'optimisation incrémentale.
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer>
+    <div class="caveats">
+      <b>MÉTHODE &amp; LIMITES</b>
+      <ul style="margin-top:8px">
+        <li>Fenêtre de 3 jours — maximum autorisé par l'API Clarity Data Export.</li>
+        <li>5 requêtes API consommées sur les 10/jour autorisées.</li>
+        <li>Recoupement basé sur la <b>structure d'URL observable</b> (WooCommerce) — le code du thème WordPress n'est pas présent dans l'espace de travail.</li>
+        <li>§08 enregistrements de session : non exposés par l'API publique — aucune donnée inventée.</li>
+        <li>« Referrers » incluent la navigation interne, d'où la dominance de exosquelette.fr.</li>
+      </ul>
+    </div>
+    <div style="text-align:right">
+      <b>exosquelette.fr</b><br>
+      Projet Clarity 3317084221943226<br>
+      Dossier émis le 29 mai 2026<br>
+      Données · Microsoft Clarity Data Export API
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "pages": [
+    {
+      "id": "home",
+      "url": "https://exosquelette.fr/",
+      "finalStatus": 200,
+      "navError": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrorResponses": [],
+      "mobileRender": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowPx": 0,
+        "offenders": []
+      },
+      "screenshot": "screenshots/home-mobile.png"
+    },
+    {
+      "id": "category",
+      "url": "https://exosquelette.fr/categorie-produit/sport-loisir/",
+      "finalStatus": 200,
+      "navError": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrorResponses": [],
+      "mobileRender": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowPx": 0,
+        "offenders": []
+      },
+      "screenshot": "screenshots/category-mobile.png"
+    },
+    {
+      "id": "product",
+      "url": "https://exosquelette.fr/produit/dnsys-x1/",
+      "finalStatus": 200,
+      "navError": null,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "httpErrorResponses": [],
+      "mobileRender": {
+        "viewport": 390,
+        "docWidth": 390,
+        "horizontalOverflow": false,
+        "overflowPx": 0,
+        "offenders": []
+      },
+      "screenshot": "screenshots/product-mobile.png"
+    }
+  ],
+  "brokenLinks": [
+    {
+      "url": "https://exosquelette.fr/cdn-cgi/l/email-protection",
+      "status": 404,
+      "source": "https://exosquelette.fr/",
+      "type": "internal",
+      "cfBlocked": false
+    }
+  ],
+  "linkCheckSummary": {
+    "checkedUnique": 45,
+    "capped": false,
+    "cap": 90
+  },
+  "cloudflare": {
+    "blocked": false,
+    "where": null,
+    "detail": null,
+    "challengeClearedAtWarmup": true
+  }
+}

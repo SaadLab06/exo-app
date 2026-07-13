@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit SEO complet — exosquelette.fr (24 juin 2026)</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --card2:#1c2330; --line:#2a3140;
+    --txt:#e6edf3; --mut:#9aa7b4; --acc:#4f8cff; --acc2:#7c5cff;
+    --p0:#ff5d5d; --p1:#ffb24d; --p2:#ffe066; --ok:#3fd07f;
+    --code:#0a0e14;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.6;font-size:15px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 80px}
+  header.hero{background:linear-gradient(135deg,#11202f 0%,#1a1430 60%,#0d1117 100%);
+    border-bottom:1px solid var(--line);padding:46px 0 38px;margin-bottom:34px}
+  header.hero .wrap{padding-top:0;padding-bottom:0}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px}
+  .sub{color:var(--mut);font-size:15px;margin-bottom:26px}
+  .scorebar{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .bigscore{display:flex;align-items:baseline;gap:8px;background:#0d1420;border:1px solid var(--line);
+    border-radius:16px;padding:18px 26px}
+  .bigscore b{font-size:46px;color:var(--acc)}
+  .bigscore span{color:var(--mut)}
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;flex:1;min-width:300px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .cat .n{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+  .cat .v{font-size:22px;font-weight:700;margin-top:2px}
+  .bar{height:6px;border-radius:4px;background:#222b38;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px}
+  h2{font-size:22px;margin:48px 0 8px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h2 .e{margin-right:8px}
+  h3{font-size:17px;margin:30px 0 6px;color:#cdd9e5}
+  h4{font-size:15px;margin:18px 0 4px;color:#fff}
+  p{margin:8px 0}
+  .lead{color:var(--mut)}
+  ul{margin:8px 0 8px 0;padding-left:22px}
+  li{margin:4px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.5px}
+  tr:hover td{background:#11161f}
+  code,.mono{font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px}
+  .inline{background:#0a0e14;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#ffd9a0}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;
+    font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px;color:#c8e1ff;line-height:1.5}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+  .b0{background:rgba(255,93,93,.16);color:#ff8a8a;border:1px solid rgba(255,93,93,.4)}
+  .b1{background:rgba(255,178,77,.15);color:#ffc480;border:1px solid rgba(255,178,77,.4)}
+  .b2{background:rgba(255,224,102,.13);color:#ffe89a;border:1px solid rgba(255,224,102,.35)}
+  .bok{background:rgba(63,208,127,.14);color:#7ee6a8;border:1px solid rgba(63,208,127,.4)}
+  .bad{color:#ff9b9b}.good{color:#7ee6a8}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .kv{display:flex;gap:10px;margin:3px 0}.kv b{color:var(--mut);min-width:160px;font-weight:600}
+  .fix{border-left:3px solid var(--ok);padding-left:14px;margin:10px 0;background:#0f1722;border-radius:0 8px 8px 0;padding:10px 14px}
+  .fix .t{color:var(--ok);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .prob{border-left:3px solid var(--p0);padding-left:14px;margin:10px 0;background:#1a1216;border-radius:0 8px 8px 0;padding:10px 14px}
+  .toc{columns:2;column-gap:30px}
+  @media(max-width:760px){.toc{columns:1}}
+  .toc a{color:var(--acc);text-decoration:none}.toc a:hover{text-decoration:underline}
+  .muted{color:var(--mut);font-size:13px}
+  .tag{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-left:6px}
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:var(--mut);font-size:13px}
+  .win{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+  .win b{color:var(--ok)}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Audit SEO complet — exosquelette.fr</h1>
+    <div class="sub">Audit technique, on-page, contenu, schema, maillage &amp; E-E-A-T · 176 URL analysées (100&nbsp;% du sitemap) · 24 juin 2026</div>
+    <div class="scorebar">
+      <div class="bigscore"><b>72</b><span>/100</span></div>
+      <div class="cats">
+        <div class="cat"><div class="n">Technique</div><div class="v">72</div><div class="bar"><i style="width:72%;background:var(--p1)"></i></div></div>
+        <div class="cat"><div class="n">On-Page</div><div class="v">70</div><div class="bar"><i style="width:70%;background:var(--p1)"></i></div></div>
+        <div class="cat"><div class="n">Contenu</div><div class="v">78</div><div class="bar"><i style="width:78%;background:var(--ok)"></i></div></div>
+        <div class="cat"><div class="n">Schema</div><div class="v">68</div><div class="bar"><i style="width:68%;background:var(--p1)"></i></div></div>
+        <div class="cat"><div class="n">Maillage</div><div class="v">85</div><div class="bar"><i style="width:85%;background:var(--ok)"></i></div></div>
+        <div class="cat"><div class="n">E-E-A-T</div><div class="v">58</div><div class="bar"><i style="width:58%;background:var(--p0)"></i></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="card">
+  <h3 style="margin-top:0">Sommaire</h3>
+  <div class="toc">
+    <a href="#resume">1. Résumé exécutif</a><br>
+    <a href="#prio">2. Tableau des problèmes par priorité</a><br>
+    <a href="#tech">3. Audit technique</a><br>
+    <a href="#onpage">4. On-page &amp; contenu</a><br>
+    <a href="#schema">5. Schema markup</a><br>
+    <a href="#eeat">6. E-E-A-T</a><br>
+    <a href="#wins">7. Quick wins (&lt;30 min)</a><br>
+    <a href="#jsonld">8. JSON-LD à implémenter</a><br>
+    <a href="#kw">9. Opportunités mots-clés &amp; contenu</a><br>
+    <a href="#plan">10. Plan d'action 30 jours</a><br>
+    <a href="#annexe">11. Annexe : données brutes</a><br>
+  </div>
+</div>
+
+<!-- ============ RESUME ============ -->
+<h2 id="resume"><span class="e">📋</span>1. Résumé exécutif</h2>
+<div class="card">
+<p>exosquelette.fr est un site <b>WordPress + WooCommerce + Yoast SEO</b> derrière <b>Cloudflare + NitroPack</b>, monolingue (fr-FR), avec une base de contenu solide : <b>56 articles, 77 fiches produit, 4 catégories, 29 pages « avis fabricant »</b>. Les fondations techniques sont saines (HTTPS, canoniques, redirections, sitemap propre, maillage interne dense ~50 liens/page, schema Article/FAQ/Breadcrumb riche). Les points faibles sont concentrés sur 5 axes corrigeables rapidement :</p>
+<ol>
+<li><b class="bad">Configuration de développement exposée en production</b> — l'en-tête <span class="inline">Access-Control-Allow-Origin: http://localhost:3000</span> est servi sur <b>toutes</b> les pages (fuite de config + risque sécurité/professionnalisme).</li>
+<li><b class="bad">Aucun schema <code>Product</code> sur les 77 fiches produit</b> — WooCommerce actif mais les fiches sont balisées <code>WebPage</code>, pas <code>Product</code> → zéro éligibilité aux rich results (prix, marque, note, disponibilité).</li>
+<li><b class="bad">Auteur générique « ecrivain » sur tout le blog</b> — <span class="inline">&lt;meta name="author" content="ecrivain"&gt;</span> + <code>Person</code> schema « ecrivain » → faille E-E-A-T directe, en contradiction avec les pages « Qui sommes-nous » et « Transparence ».</li>
+<li><b class="bad">Aucune source externe citée</b> sur les pages éditoriales (0 lien sortant sur « Où acheter… », « Meilleures marques 2025 ») → manque de signaux d'autorité.</li>
+<li><b class="bad">Détails on-page</b> : page <code>/shop/</code> sans meta description + titre par défaut, fuite d'un H1 admin sur le forum, ~88 pages avec images en <code>alt=""</code>, titres trop longs (jusqu'à 82 car.), TTFB 4× plus lent sur les pages produit/catégorie (non mises en cache par Nitro).</li>
+</ol>
+<p class="muted">Aucun problème bloquant d'indexation : toutes les URL du sitemap répondent en 200, les canoniques sont correctes et <code>robots.txt</code> autorise bien la recherche. Le travail est surtout de l'<b>optimisation de conversion SERP</b> (rich results, E-E-A-T) plutôt que de la réparation.</p>
+</div>
+
+<!-- ============ PRIORITES ============ -->
+<h2 id="prio"><span class="e">🚦</span>2. Tableau des problèmes par priorité</h2>
+
+<h3>🔴 Critique — à corriger immédiatement</h3>
+<table>
+<thead><tr><th>#</th><th>Problème</th><th>Pages affectées</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>En-tête CORS de dev <span class="inline">Access-Control-Allow-Origin: http://localhost:3000</span> + <code>Allow-Credentials: true</code></td><td><b>Toutes</b> les pages (en-tête serveur global)</td><td>Sécurité / config production bâclée</td></tr>
+<tr><td>C2</td><td>Aucun schema <code>Product</code> / <code>Offer</code> / <code>Brand</code></td><td>Les <b>77 fiches</b> <span class="mono">/produit/*</span></td><td>Perte des rich results e-commerce</td></tr>
+<tr><td>C3</td><td>Auteur placeholder « ecrivain » (meta + schema Person)</td><td>Les <b>56 articles</b> de blog</td><td>E-E-A-T / crédibilité éditoriale</td></tr>
+<tr><td>C4</td><td>Page <code>/shop/</code> : meta description vide + titre par défaut <span class="inline">Produits Archive - Exosquelette</span></td><td><span class="mono">/shop/</span></td><td>Page commerciale clé non optimisée</td></tr>
+<tr><td>C5</td><td>Fuite d'un H1 d'interface admin : <span class="inline">Insérer/modifier un lien</span></td><td><span class="mono">/community/</span> (2 H1)</td><td>Structure Hn polluée, signal qualité</td></tr>
+</tbody>
+</table>
+
+<h3>🟠 Important — sous 2 semaines</h3>
+<table>
+<thead><tr><th>#</th><th>Problème</th><th>Pages affectées</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td>I1</td><td>Aucun lien sortant / source citée</td><td>Pages éditoriales &amp; comparatifs (ex. <span class="mono">/ou-acheter-un-exosquelette-en-france/</span>, <span class="mono">/meilleures-marques-dexosquelettes-2025-notre-liste/</span>)</td><td>E-E-A-T, confiance</td></tr>
+<tr><td>I2</td><td>Images en <code>alt=""</code> (vide)</td><td><b>88 pages</b> — surtout 1 vignette widget répétée + avatars commentaires</td><td>Accessibilité + SEO images</td></tr>
+<tr><td>I3</td><td>Titres &gt; 60 car. (troncature SERP) + suffixe <span class="inline"> - Exosquelette</span> redondant</td><td>4 catégories (77–82 car.), ~10 produits (jusqu'à 79), ~6 articles</td><td>CTR SERP</td></tr>
+<tr><td>I4</td><td>TTFB ~1,4 s sur pages produit/catégorie/fabricant (NitroPack ne cache pas ces types)</td><td><span class="mono">/produit/*</span>, <span class="mono">/categorie-produit/*</span>, <span class="mono">/fabricant/*</span>, <span class="mono">/shop/</span></td><td>Vitesse / Core Web Vitals</td></tr>
+<tr><td>I5</td><td>H1 de catégorie/boutique génériques <span class="inline">Tous les exosquelettes de la catégorie X</span></td><td>4 catégories + <span class="mono">/shop/</span></td><td>Pertinence sémantique</td></tr>
+</tbody>
+</table>
+
+<h3>🟡 Mineur — à planifier</h3>
+<table>
+<thead><tr><th>#</th><th>Problème</th><th>Pages affectées</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td>M1</td><td><code>og:image</code> absente (partage social sans visuel)</td><td>4 catégories, <span class="mono">/comparatif-exosquelette/</span>, <span class="mono">/community/</span>, <span class="mono">/devenir-partenaire/</span>, <span class="mono">/fabricant/avis-exofair/</span>, <span class="mono">/produit/hilti-exo-s/</span>, <span class="mono">/produit/max-suitx/</span>, <span class="mono">/produit/ski-mojo/</span>, <span class="mono">/shop/</span>, <span class="mono">/vastnaut-one…/</span></td><td>Partage social</td></tr>
+<tr><td>M2</td><td><code>Organization</code> sans <code>sameAs</code> (réseaux) ni <code>contactPoint</code> ; <code>WebSite.description</code> = « Exosquelette »</td><td>Tout le site (graph global)</td><td>Knowledge panel / marque</td></tr>
+<tr><td>M3</td><td>URLs en casse mixte renvoient un 200 (pas de 301 vers la minuscule)</td><td>ex. <span class="mono">/Combien-Coute-Un-Exosquelette-En-2025/</span></td><td>Duplication (mitigée par canonical)</td></tr>
+<tr><td>M4</td><td><span class="inline">&amp;amp;</span> littéral dans des valeurs de données structurées</td><td><code>articleSection</code>, noms de catégories (« Sport &amp;amp; loisir »), og:title fabricant</td><td>Qualité des données</td></tr>
+<tr><td>M5</td><td>Poids HTML élevé (home 524 Ko, articles ~346 Ko)</td><td>Pages riches</td><td>Vitesse</td></tr>
+<tr><td>M6</td><td>Pages fines : hub <span class="mono">/fabricant/</span> (495 mots), <span class="mono">/shop/</span> (586)</td><td>2 pages hub</td><td>Profondeur thématique</td></tr>
+</tbody>
+</table>
+
+<!-- ============ TECHNIQUE ============ -->
+<h2 id="tech"><span class="e">⚙️</span>3. Audit technique</h2>
+
+<div class="card">
+<h3 style="margin-top:0">C1 — Configuration CORS de développement exposée <span class="pill b0">Critique</span></h3>
+<p>L'en-tête HTTP renvoyé sur <b>chaque</b> page contient une configuration manifestement copiée d'un environnement local&nbsp;:</p>
+<pre>$ curl -sI https://exosquelette.fr/
+...
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce</pre>
+<p>Servir <span class="inline">localhost:3000</span> en production avec <code>Allow-Credentials: true</code> est une fuite de configuration. Ce n'est pas un facteur de ranking direct mais c'est un signal de qualité/sécurité et cela peut casser des intégrations.</p>
+<div class="fix"><span class="t">Correction</span><br>Retirer ces en-têtes du serveur / du plugin qui les injecte (souvent un <code>.htaccess</code>, un mu-plugin, ou un réglage REST API laissé en dev). En production, n'autoriser le CORS que sur les origines réellement nécessaires, sans <code>localhost</code>.</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Redirections, HTTPS, canoniques <span class="pill bok">Conforme</span></h3>
+<p>Tous les tests de variantes sont corrects :</p>
+<table>
+<thead><tr><th>Variante testée</th><th>Résultat</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">http://exosquelette.fr/</span></td><td>301 → <span class="mono">https://exosquelette.fr/</span></td><td class="good">OK</td></tr>
+<tr><td><span class="mono">http://www.exosquelette.fr/</span></td><td>2 hops → <span class="mono">https://exosquelette.fr/</span></td><td class="good">OK</td></tr>
+<tr><td><span class="mono">https://www.exosquelette.fr/</span></td><td>301 → non-www</td><td class="good">OK</td></tr>
+<tr><td><span class="mono">/blog</span> (sans slash)</td><td>301 → <span class="mono">/blog/</span></td><td class="good">OK</td></tr>
+<tr><td><span class="mono">/Combien-Coute-Un-Exosquelette-En-2025/</span> (casse mixte)</td><td><b class="bad">200</b> (pas de 301)</td><td class="bad">M3</td></tr>
+</tbody>
+</table>
+<p>Les canoniques sont auto-référentes et correctes partout. Pour <b>M3</b>, l'URL en casse mixte renvoie un 200 servant l'article réel, mais sa balise <code>&lt;link rel="canonical"&gt;</code> pointe bien vers la version minuscule — la duplication est donc <b>neutralisée par la canonical</b>. Idéalement, forcer un 301 vers la minuscule.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">I4 — Performance serveur : cache incohérent <span class="pill b1">Important</span></h3>
+<p>NitroPack met bien en cache les pages éditoriales mais <b>pas</b> les types produit/catégorie/fabricant/boutique, qui sont alors ~4× plus lents (TTFB&nbsp;: ~0,35 s en cache vs ~1,4 s sans) :</p>
+<table>
+<thead><tr><th>Page</th><th>TTFB</th><th>Total</th><th>Poids HTML</th><th>Cache</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">/</span> (accueil)</td><td class="good">0,36 s</td><td>0,59 s</td><td>524 Ko</td><td>Nitro HIT</td></tr>
+<tr><td><span class="mono">/blog/</span></td><td class="good">0,33 s</td><td>0,52 s</td><td>336 Ko</td><td>HIT</td></tr>
+<tr><td><span class="mono">/combien-coute-…/</span></td><td class="good">0,50 s</td><td>0,69 s</td><td>346 Ko</td><td>HIT</td></tr>
+<tr><td><span class="mono">/categorie-produit/militaire/</span></td><td class="bad">1,38 s</td><td>1,53 s</td><td>215 Ko</td><td class="bad">MISS</td></tr>
+<tr><td><span class="mono">/produit/hilti-exo-01/</span></td><td class="bad">1,40 s</td><td>1,54 s</td><td>241 Ko</td><td class="bad">MISS</td></tr>
+<tr><td><span class="mono">/fabricant/avis-hilti/</span></td><td class="bad">1,40 s</td><td>1,59 s</td><td>272 Ko</td><td class="bad">MISS</td></tr>
+<tr><td><span class="mono">/shop/</span></td><td class="bad">1,20 s</td><td>1,34 s</td><td>225 Ko</td><td class="bad">MISS</td></tr>
+</tbody>
+</table>
+<div class="fix"><span class="t">Correction</span><br>Vérifier la config NitroPack : les CPT <code>product</code> et les taxonomies <code>product_cat</code> sont probablement exclus du cache (réglage WooCommerce « ne pas mettre en cache les pages produit » ou cookie panier). Activer le cache page pour ces types (le panier reste géré par fragments AJAX). Gain attendu : ~1 s de TTFB sur les pages les plus commerciales. Réduire aussi le poids HTML de l'accueil (524 Ko).</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">robots.txt &amp; sitemap <span class="pill bok">Conforme</span></h3>
+<p><code>robots.txt</code> est la config <b>Cloudflare « Content-Signal »</b> : <span class="inline">search=yes, ai-train=no</span>, autorise la recherche et bloque les crawlers d'entraînement IA (GPTBot, ClaudeBot, CCBot, Google-Extended, Bytespider, Amazonbot…). C'est un choix <b>délibéré et moderne</b>, pas une erreur.</p>
+<ul>
+<li><b>Sitemap index propre</b> : 4 enfants (post 56, page 39, product 77, product_cat 4) — total <b>176 URL, toutes en 200</b> (aucun 404/301/403 dans le sitemap). ✔</li>
+<li>Pages transactionnelles (panier, commande, mon-compte) <b>absentes</b> du sitemap. ✔</li>
+<li><span class="muted">Note mineure : deux directives <code>Sitemap:</code> (<code>sitemap.xml</code> et <code>sitemap_index.xml</code>) pointent vers le même contenu — redondant mais inoffensif. Le double bloc <code>User-agent: *</code> est dû à l'empilement Cloudflare + WordPress ; sans conséquence.</span></li>
+<li><span class="muted">Décision stratégique : bloquer les bots IA protège le contenu mais réduit la visibilité dans les réponses génératives. À arbitrer selon les objectifs.</span></li>
+</ul>
+</div>
+
+<!-- ============ ONPAGE ============ -->
+<h2 id="onpage"><span class="e">📝</span>4. On-page &amp; contenu</h2>
+
+<div class="card">
+<h3 style="margin-top:0">C4 — Page /shop/ non optimisée <span class="pill b0">Critique</span></h3>
+<div class="kv"><b>URL</b><span class="mono">https://exosquelette.fr/shop/</span></div>
+<div class="kv"><b>Title actuel</b><span><span class="inline">Produits Archive - Exosquelette</span> (31 car. — libellé WooCommerce par défaut)</span></div>
+<div class="kv"><b>Meta description</b><span class="bad">VIDE (0 caractère)</span></div>
+<div class="kv"><b>H1 actuel</b><span><span class="inline">Tous les exosquelettes de la catégorie Boutique</span></span></div>
+<div class="fix"><span class="t">Correction proposée</span>
+<div class="kv"><b>Title</b><span><span class="inline">Boutique : tous les exosquelettes par marque et usage | Exosquelette.fr</span></span></div>
+<div class="kv"><b>Meta description</b><span><span class="inline">Découvrez le catalogue complet des exosquelettes : médical, industriel, militaire et sport. Fiches détaillées, marques et comparatifs pour bien choisir.</span></span></div>
+<div class="kv"><b>H1</b><span><span class="inline">Catalogue des exosquelettes : toutes les marques et tous les usages</span></span></div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">C5 — Fuite d'un H1 admin sur le forum <span class="pill b0">Critique</span></h3>
+<div class="kv"><b>URL</b><span class="mono">https://exosquelette.fr/community/</span></div>
+<p>La page contient <b>2 balises H1</b>, dont une chaîne d'interface de l'éditeur WordPress :</p>
+<pre>H1 #1 : "Forum Exosquelettes.fr : avis, questions et entraide  Messages non lus"
+H1 #2 : "Insérer/modifier un lien"   &lt;-- libellé du bouton "Insert/edit link" de l'éditeur</pre>
+<div class="fix"><span class="t">Correction</span><br>Un template bbPress/éditeur expose un élément d'admin en <code>&lt;h1&gt;</code>. Identifier le template du forum et retirer/masquer cet élément (le passer en <code>&lt;span&gt;</code> ou le conditionner aux utilisateurs connectés en édition). Garder un seul H1 sémantique par page.</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">I3 — Titres trop longs &amp; suffixe redondant <span class="pill b1">Important</span></h3>
+<p>Idéal 50–60 car. Les pires cas (tronqués en SERP), avec souvent un suffixe <span class="inline"> - Exosquelette</span> inutile alors que le mot « exosquelette » est déjà dans le titre :</p>
+<table>
+<thead><tr><th>URL</th><th>Title actuel (longueur)</th><th>Proposition (≤60)</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">/categorie-produit/industriel-artisan/</span></td><td>Exosquelette industriel : comparatif pour le travail et l'ergonomie - Exosquelette <b class="bad">(82)</b></td><td>Exosquelette industriel : comparatif &amp; prévention des TMS</td></tr>
+<tr><td><span class="mono">/categorie-produit/militaire/</span></td><td>Exosquelette militaire : comparatif des technologies de défense - Exosquelette <b class="bad">(78)</b></td><td>Exosquelette militaire : comparatif des technologies</td></tr>
+<tr><td><span class="mono">/categorie-produit/sport-loisir/</span></td><td>Exosquelette sport et loisir : comparatif des meilleurs modèles - Exosquelette <b class="bad">(78)</b></td><td>Exosquelette sport &amp; loisir : les meilleurs modèles</td></tr>
+<tr><td><span class="mono">/categorie-produit/medical-reeducation/</span></td><td>Exosquelette médical : comparatif pour rééducation et mobilité - Exosquelette <b class="bad">(77)</b></td><td>Exosquelette médical : comparatif rééducation &amp; mobilité</td></tr>
+<tr><td><span class="mono">/fabricant/avis-cyberdyne/</span></td><td>Cyberdyne l Les avis sur le fabricant d'exosquelettes médicaux - Exosquelette <b class="bad">(82)</b></td><td>Cyberdyne : avis sur l'exosquelette médical HAL</td></tr>
+<tr><td><span class="mono">/produit/hypershell-go-x/</span></td><td>Hypershell Go X : L'exosquelette pour la marche quotidienne - Exosquelette <b class="bad">(79)</b></td><td>Hypershell Go X : exosquelette de marche au quotidien</td></tr>
+<tr><td><span class="mono">/produit/hypershell-pro-x/</span></td><td>Hypershell Pro X : l'exosquelette parfait pour la randonnée - Exosquelette <b class="bad">(79)</b></td><td>Hypershell Pro X : l'exosquelette de randonnée</td></tr>
+<tr><td><span class="mono">/produit/plum-…/</span></td><td>Plum' : l'exosquelette dorsal optimal pour les postures prolongées <b class="bad">(76)</b></td><td>Plum' : exosquelette dorsal pour postures prolongées</td></tr>
+</tbody>
+</table>
+<div class="fix"><span class="t">Correction globale</span><br>Dans Yoast → Réglages → Apparence sur la recherche, retirer le template de titre <span class="inline">%%title%% - %%sitename%%</span> pour les CPT <code>product</code> et la taxonomie <code>product_cat</code> (ou raccourcir le sitename), puis réécrire à la main les ~20 titres &gt; 62 car.</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">I2 — Images en <code>alt=""</code> (88 pages) <span class="pill b1">Important</span></h3>
+<p>Aucune image ne manque l'attribut <code>alt</code> (bon point), mais <b>88 pages</b> ont au moins une image avec <code>alt=""</code> vide. Trois sources récurrentes, donc <b>peu de corrections pour un large effet</b> :</p>
+<table>
+<thead><tr><th>Image (src)</th><th>Où</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">/wp-content/uploads/2026/06/Capture-decran-2026-06-04-a-11.01.13-768x432.webp</span></td><td>Vignette d'un widget « articles récents » répétée sur <b>~60 pages</b> (accueil, blog, la plupart des articles)</td><td>Renommer le fichier + ajouter un <code>alt</code> descriptif dans la médiathèque → corrige toutes les pages d'un coup</td></tr>
+<tr><td><span class="mono">/wp-content/uploads/2026/05/Homme-marchant-avec-un-exosquelette-de-marche-en-famille-300x167.jpg</span></td><td>Vignette « articles liés » sur <b>les 29 pages</b> <span class="mono">/fabricant/avis-*</span></td><td>Ajouter un <code>alt</code> dans la médiathèque</td></tr>
+<tr><td><span class="mono">secure.gravatar.com/avatar/…</span></td><td>Avatars des commentaires (ex. <span class="mono">/exosquelette-pour-la-randonnee…/</span> = 10 images, <span class="mono">/lifebloom-one…/</span> = 9)</td><td>Forcer <code>alt="Avatar de {auteur}"</code> dans le template des commentaires</td></tr>
+</tbody>
+</table>
+<p class="muted">Détail complet des 88 pages disponible dans le fichier <code>images_noalt.tsv</code> / <code>emptyalt.tsv</code> générés pendant l'audit.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">I5 — H1 de catégorie génériques <span class="pill b1">Important</span></h3>
+<p>Les 4 catégories et la boutique partagent un H1 templaté qui n'exploite pas l'intention « comparatif » de leur title :</p>
+<table>
+<thead><tr><th>URL</th><th>H1 actuel</th><th>H1 proposé</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">/categorie-produit/militaire/</span></td><td>Tous les exosquelettes de la catégorie Militaire</td><td>Exosquelettes militaires : comparatif des modèles &amp; technologies</td></tr>
+<tr><td><span class="mono">/categorie-produit/sport-loisir/</span></td><td>Tous les exosquelettes de la catégorie Sport &amp;amp; loisir</td><td>Exosquelettes de sport &amp; loisir : les meilleurs modèles comparés</td></tr>
+<tr><td><span class="mono">/categorie-produit/industriel-artisan/</span></td><td>Tous les exosquelettes de la catégorie Industriel &amp;amp; artisan</td><td>Exosquelettes industriels &amp; artisans : comparatif anti-TMS</td></tr>
+<tr><td><span class="mono">/categorie-produit/medical-reeducation/</span></td><td>Tous les exosquelettes de la catégorie Médical &amp;amp; rééducation</td><td>Exosquelettes médicaux &amp; de rééducation : modèles comparés</td></tr>
+</tbody>
+</table>
+<p class="muted">Note <b>M4</b> visible ici : le H1 contient <span class="inline">&amp;amp;</span> littéral (« Sport &amp;amp; loisir ») au lieu de « &amp; ». À corriger dans le nom de la catégorie WooCommerce.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Points on-page conformes <span class="pill bok">OK</span></h3>
+<ul>
+<li><b>Meta robots</b> : <span class="inline">index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1</span> homogène sur toutes les pages. ✔</li>
+<li><b>Meta descriptions</b> : présentes et bien calibrées (110–160 car.) partout <b>sauf /shop/</b>. Les entités type <span class="inline">&amp;#039;</span> dans les titres sont du HTML <b>valide</b> (rendu « ' » par le navigateur) — <b>pas</b> un bug. ✔</li>
+<li><b>H1 uniques</b> sur ~95 % des pages (exceptions : C5 forum + 2-3 fiches produit avec 2 H1).</li>
+<li><b>Encodage UTF-8 correct</b> : vérifié au niveau octet (<span class="mono">c3a9</span> = « é »). Pas de mojibake côté serveur. ✔</li>
+<li><b>Profondeur</b> : articles 2 000–3 600 mots, fiches produit 1 200–1 600 mots. Bon niveau. Seuls <span class="mono">/fabricant/</span> (495) et <span class="mono">/shop/</span> (586) sont fins.</li>
+</ul>
+</div>
+
+<!-- ============ SCHEMA ============ -->
+<h2 id="schema"><span class="e">🔗</span>5. Schema markup</h2>
+
+<div class="card">
+<h3 style="margin-top:0">C2 — Pas de schema <code>Product</code> sur 77 fiches <span class="pill b0">Critique</span></h3>
+<p>WooCommerce est actif (boutons panier présents dans le HTML) mais le JSON-LD des fiches produit ne déclare <b>que</b> <code>WebPage</code>. Exemple réel, <span class="mono">/produit/hilti-exo-01/</span> — le <code>@graph</code> contient <code>WebPage, ImageObject, BreadcrumbList, WebSite, Organization</code> mais <b>aucun</b> <code>Product</code>, <code>Offer</code>, <code>Brand</code> ni <code>AggregateRating</code>&nbsp;:</p>
+<pre>{"@type":"WebPage","@id":".../produit/hilti-exo-01/",
+ "name":"Hilti EXO-01 : l'exosquelette de référence pour travaux en hauteur",
+ "breadcrumb":{...}, "inLanguage":"fr-FR"}        &lt;-- devrait être @type:"Product"</pre>
+<p>Le fil d'Ariane est correct (Accueil › Produits › Hilti Exo-01). Mais sans <code>Product</code>, ces fiches ne peuvent <b>pas</b> apparaître en rich result (marque, note, prix/disponibilité). C'est la plus grosse opportunité schema du site.</p>
+<div class="fix"><span class="t">Correction</span><br>Installer/activer <b>Yoast WooCommerce SEO</b> (ou activer la sortie schema Product de WooCommerce) pour générer automatiquement <code>Product</code> + <code>Brand</code> + <code>Offer</code>. Gabarit JSON-LD prêt à l'emploi en <a href="#jsonld">section 8</a>.</p></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">M2 — Organization incomplète <span class="pill b2">Mineur</span></h3>
+<p>Le nœud <code>Organization</code> (présent partout) n'a <b>ni <code>sameAs</code></b> (profils sociaux) <b>ni <code>contactPoint</code></b>, et <code>WebSite.description</code> vaut simplement « Exosquelette » :</p>
+<pre>{"@type":"Organization","name":"Exosquelette","url":"https://exosquelette.fr/",
+ "logo":{...}}     &lt;-- pas de sameAs, pas de contactPoint</pre>
+<div class="fix"><span class="t">Correction</span><br>Renseigner les réseaux sociaux dans Yoast (Réglages → Réseaux sociaux) pour générer <code>sameAs</code>, ajouter un <code>contactPoint</code>, et donner une vraie description de marque. Voir <a href="#jsonld">section 8</a>.</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Schema conforme <span class="pill bok">Bon</span></h3>
+<ul>
+<li><b>Articles</b> : <code>Article</code> complet (datePublished, dateModified, wordCount, keywords, articleSection, image) + <code>BreadcrumbList</code> correct (Accueil › Blog › Titre). ✔ <span class="muted">(bémol C3 : <code>author.name = "ecrivain"</code>)</span></li>
+<li><b>Catégories</b> : <code>CollectionPage</code> + <code>FAQPage</code> (questions réelles) + <code>BreadcrumbList</code>. ✔</li>
+<li><b>Accueil</b> : <code>FAQPage</code> riche (<b>34 questions/réponses</b>) + WebSite + Organization + BreadcrumbList. ✔ Excellent pour les People-Also-Ask.</li>
+<li><b>Aucune incohérence</b> de breadcrumb (pas de <span class="mono">?page_id=</span>), pas de <code>OutOfStock</code> erroné (pas d'Offer du tout). ✔</li>
+<li><b>M4</b> : <code>articleSection</code> contient « Travail &amp;amp; industrie » (le <span class="inline">&amp;amp;</span> littéral devrait être « &amp; ») — bug de données mineur.</li>
+</ul>
+</div>
+
+<!-- ============ EEAT ============ -->
+<h2 id="eeat"><span class="e">🎓</span>6. E-E-A-T</h2>
+
+<div class="card">
+<h3 style="margin-top:0">C3 — Auteur placeholder « ecrivain » <span class="pill b0">Critique</span></h3>
+<p>Tous les articles sont attribués à un auteur générique « ecrivain » (= « writer »), à la fois dans la meta et dans le schema <code>Person</code>, avec un gravatar par défaut. Exemple, <span class="mono">/combien-coute-un-exosquelette-en-2025/</span> :</p>
+<pre>&lt;meta name="author" content="ecrivain" /&gt;
+
+"author":{"name":"ecrivain","@id":".../schema/person/07660f675a49…"},
+"Person":{"name":"ecrivain","image":"https://secure.gravatar.com/avatar/24aa9f…?d=mm"}</pre>
+<p>C'est en <b>contradiction directe</b> avec les pages <span class="mono">/qui-sommes-nous/</span> et <span class="mono">/transparence-methodologie/</span> qui mettent en avant une expertise. Pour un site YMYL (santé, médical, prix), l'absence d'auteur identifié est un frein E-E-A-T majeur.</p>
+<div class="fix"><span class="t">Correction</span><br>1) Créer de vrais profils auteurs WordPress (nom réel, bio, qualifications, photo, lien vers réseaux/qui-sommes-nous). 2) Réattribuer les 56 articles. 3) Ajouter une bio auteur en bas d'article + <code>Person</code> schema avec <code>jobTitle</code>, <code>url</code>, <code>sameAs</code>. Gabarit en <a href="#jsonld">section 8</a>.</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">I1 — Aucune source externe citée <span class="pill b1">Important</span></h3>
+<p>Sur les pages éditoriales et comparatives analysées, <b>zéro lien sortant</b> vers des sources, fabricants ou études (vérifié sur <span class="mono">/ou-acheter-un-exosquelette-en-france/</span> et <span class="mono">/meilleures-marques-dexosquelettes-2025-notre-liste/</span> — 0 lien externe).</p>
+<p>Pour un contenu qui cite des marques (Hilti, German Bionic, Cyberdyne…), des prix et des données cliniques, l'absence de liens vers les sites fabricants ou des études affaiblit la confiance et le maillage thématique.</p>
+<div class="fix"><span class="t">Correction</span><br>Ajouter des liens sortants pertinents : sites officiels des fabricants, études/normes citées (INRS, fiches techniques). Pour d'éventuels liens d'affiliation, ajouter <code>rel="sponsored"</code> ; pour les sources éditoriales, lien <code>dofollow</code> normal. <span class="muted">Bon point : aucun lien d'affiliation non balisé détecté — car il n'y a aucun lien sortant du tout.</span></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">Signaux E-E-A-T présents <span class="pill bok">OK</span></h3>
+<ul>
+<li>Pages dédiées <span class="mono">/qui-sommes-nous/</span> et <span class="mono">/transparence-methodologie/</span> existantes. ✔</li>
+<li>Dates <code>datePublished</code> / <code>dateModified</code> présentes dans le schema Article (fraîcheur). ✔</li>
+<li>Section commentaires active (engagement). ✔</li>
+</ul>
+<p class="muted">→ Le cadre existe ; il manque surtout de relier ces signaux à de <b>vrais auteurs</b> et à des <b>sources externes</b>.</p>
+</div>
+
+<!-- ============ QUICK WINS ============ -->
+<h2 id="wins"><span class="e">⚡</span>7. Quick wins (&lt; 30 min chacun)</h2>
+<div class="card">
+<div class="win"><b>1. Meta description /shop/</b> — coller la description proposée en C4 dans Yoast (champ « Méta-description » de la page boutique). <span class="muted">2 min.</span></div>
+<div class="win"><b>2. Title /shop/</b> — remplacer le titre WooCommerce par défaut par celui proposé en C4. <span class="muted">2 min.</span></div>
+<div class="win"><b>3. alt de la vignette widget</b> — ouvrir <span class="mono">Capture-decran-2026-06-04-a-11.01.13</span> dans la médiathèque, ajouter un <code>alt</code> descriptif → corrige ~60 pages d'un coup. <span class="muted">3 min.</span></div>
+<div class="win"><b>4. En-tête CORS localhost</b> — supprimer les 4 lignes <code>Access-Control-*</code> de la config serveur/plugin. <span class="muted">10 min.</span></div>
+<div class="win"><b>5. sameAs Organization</b> — saisir les URL réseaux sociaux dans Yoast → Réseaux sociaux. <span class="muted">5 min.</span></div>
+<div class="win"><b>6. Renommer l'auteur « ecrivain »</b> — dans Utilisateurs, renseigner nom réel + bio + photo (effet immédiat sur les 56 articles). <span class="muted">15 min.</span></div>
+<div class="win"><b>7. Suffixe de titre catégories</b> — désactiver <span class="inline"> - Exosquelette</span> sur <code>product_cat</code> dans Yoast. <span class="muted">5 min.</span></div>
+<div class="win"><b>8. Noms de catégories « &amp;amp; »</b> — corriger « Sport &amp;amp; loisir » → « Sport &amp; loisir » dans WooCommerce → Catégories. <span class="muted">5 min.</span></div>
+</div>
+
+<!-- ============ JSON-LD ============ -->
+<h2 id="jsonld"><span class="e">{ }</span>8. JSON-LD à implémenter</h2>
+
+<div class="card">
+<h4>A. <code>Product</code> pour les fiches produit (gabarit — C2)</h4>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Hilti EXO-01",
+  "image": "https://exosquelette.fr/wp-content/uploads/2026/04/Exo-01.jpg",
+  "description": "Exosquelette passif Hilti EXO-01 pour les travaux en hauteur, soulage épaules et bras.",
+  "brand": { "@type": "Brand", "name": "Hilti" },
+  "category": "Exosquelette industriel",
+  "url": "https://exosquelette.fr/produit/hilti-exo-01/",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "EUR",
+    "price": "1990.00",            /* ou "Aggregate"/"sur devis" si non vendu en direct */
+    "availability": "https://schema.org/InStock",
+    "url": "https://exosquelette.fr/produit/hilti-exo-01/"
+  }
+  /* Ajouter "aggregateRating" UNIQUEMENT si de vrais avis existent sur la page */
+}
+&lt;/script&gt;</pre>
+<p class="muted">⚠️ Ne pas inventer de note/prix : n'inclure <code>aggregateRating</code> et <code>price</code> que s'ils sont réellement affichés sur la page (sinon risque de pénalité « données structurées non visibles »). Si pas de vente directe, retirer <code>offers</code> et garder <code>Product</code> + <code>brand</code>.</p>
+</div>
+
+<div class="card">
+<h4>B. <code>Organization</code> enrichie (M2)</h4>
+<pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://exosquelette.fr/#organization",
+  "name": "Exosquelette.fr",
+  "url": "https://exosquelette.fr/",
+  "logo": "https://exosquelette.fr/wp-content/uploads/2025/03/logo-exosquelette.png",
+  "description": "Média et catalogue français spécialisé dans les exosquelettes médicaux, industriels, militaires et de sport.",
+  "sameAs": [
+    "https://www.facebook.com/…",
+    "https://www.linkedin.com/company/…",
+    "https://www.youtube.com/@…"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "contact@exosquelette.fr",
+    "availableLanguage": ["French"]
+  }
+}
+&lt;/script&gt;</pre>
+</div>
+
+<div class="card">
+<h4>C. <code>Person</code> auteur réel (C3)</h4>
+<pre>"author": {
+  "@type": "Person",
+  "name": "Prénom Nom",
+  "jobTitle": "Spécialiste exosquelettes / Ergonome",
+  "url": "https://exosquelette.fr/auteur/prenom-nom/",
+  "sameAs": ["https://www.linkedin.com/in/…"],
+  "knowsAbout": ["exosquelettes", "ergonomie", "prévention des TMS"]
+}</pre>
+</div>
+
+<!-- ============ KEYWORDS ============ -->
+<h2 id="kw"><span class="e">🔍</span>9. Opportunités mots-clés &amp; contenu</h2>
+<div class="card">
+<p class="lead">Le site couvre déjà très large (prix, financement, location, médical, BTP, ski, rando, marques…). Les opportunités sont surtout du <b>bottom-funnel transactionnel</b>, des <b>comparatifs X vs Y</b> et des <b>pages « alternative à »</b>.</p>
+<table>
+<thead><tr><th>Mot-clé</th><th>Intention</th><th>Volume est.</th><th>Page existante</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>exosquelette prix</td><td>Transac.</td><td>Élevé</td><td>/combien-coute…/</td><td>Optimiser (cible « prix »)</td></tr>
+<tr><td>acheter exosquelette</td><td>Transac.</td><td>Élevé</td><td>/shop/ (faible)</td><td>Optimiser /shop/ (C4)</td></tr>
+<tr><td>exosquelette dos / lombaire</td><td>Commercial</td><td>Élevé</td><td>partielle</td><td>Page hub dédiée « dos »</td></tr>
+<tr><td>exosquelette manutention</td><td>Commercial</td><td>Élevé</td><td>oui</td><td>Enrichir + liens produits</td></tr>
+<tr><td>exosquelette industriel prix</td><td>Transac.</td><td>Moyen</td><td>catégorie</td><td>Bloc prix sur catégorie</td></tr>
+<tr><td>exosquelette occasion</td><td>Transac.</td><td>Moyen</td><td>partielle</td><td>Article dédié</td></tr>
+<tr><td>exosquelette location prix</td><td>Transac.</td><td>Moyen</td><td>/location…/</td><td>Ajouter grille tarifs</td></tr>
+<tr><td>hypershell vs dnsys</td><td>Comparatif</td><td>Moyen</td><td>oui ✔</td><td>Maintenir / mailler</td></tr>
+<tr><td>meilleur exosquelette randonnée</td><td>Comparatif</td><td>Moyen</td><td>partielle</td><td>Top 5 dédié</td></tr>
+<tr><td>exosquelette militaire français</td><td>Info.</td><td>Moyen</td><td>catégorie</td><td>Article approfondi</td></tr>
+<tr><td>exosquelette aide CARSAT / subvention</td><td>Info/Transac.</td><td>Moyen</td><td>oui</td><td>FAQ + maillage</td></tr>
+<tr><td>exosquelette agriculture / viticulture</td><td>Niche</td><td>Faible-Moyen</td><td>non</td><td>Créer</td></tr>
+<tr><td>exosquelette logistique / entrepôt</td><td>Commercial</td><td>Moyen</td><td>partielle</td><td>Cas d'usage dédié</td></tr>
+<tr><td>exosquelette personne âgée prix</td><td>Transac.</td><td>Moyen</td><td>oui</td><td>Bloc prix</td></tr>
+<tr><td>exosquelette genou arthrose</td><td>Commercial</td><td>Moyen</td><td>oui ✔</td><td>Mailler vers produits</td></tr>
+<tr><td>exosquelette avis (par marque)</td><td>Comparatif</td><td>Élevé cumulé</td><td>/fabricant/avis-*</td><td>Enrichir hub /fabricant/</td></tr>
+<tr><td>exosquelette entreprise déduction fiscale</td><td>Info.</td><td>Faible</td><td>non</td><td>Créer (B2B)</td></tr>
+<tr><td>exosquelette soudeur / plafond</td><td>Niche métier</td><td>Faible</td><td>non</td><td>Créer</td></tr>
+<tr><td>exosquelette course à pied</td><td>Info.</td><td>Moyen</td><td>oui ✔</td><td>Maintenir</td></tr>
+<tr><td>exosquelette remboursement sécurité sociale</td><td>Info.</td><td>Moyen</td><td>partielle</td><td>FAQ dédiée</td></tr>
+</tbody>
+</table>
+
+<h4>10 articles/pages à créer</h4>
+<ul>
+<li><b>« Hilti EXO-01 vs German Bionic Exia »</b> — comparatif BTP (transac.)</li>
+<li><b>« Alternative à Hypershell : 5 exosquelettes de rando comparés »</b></li>
+<li><b>« Exosquelette en agriculture / viticulture : usages &amp; modèles »</b></li>
+<li><b>« Exosquelette logistique : réduire les TMS en entrepôt »</b></li>
+<li><b>« Exosquelette d'occasion : où en trouver, à quel prix, quels risques »</b></li>
+<li><b>« Top 5 exosquelettes pour le mal de dos au travail »</b> (hub commercial)</li>
+<li><b>« Exosquelette &amp; déduction fiscale / aides entreprise »</b> (B2B)</li>
+<li><b>« Exosquelette pour soudeurs &amp; travail bras levés »</b> (niche métier)</li>
+<li><b>« Comparatif exosquelettes médicaux : ReWalk vs EksoNR vs HAL »</b></li>
+<li><b>« Exosquelette remboursé ? Sécurité sociale, mutuelle, MDPH »</b></li>
+</ul>
+
+<h4>FAQ à ajouter (exemples par page)</h4>
+<ul>
+<li><b>/shop/</b> : « Peut-on acheter un exosquelette directement en ligne ? », « Quels sont les délais de livraison ? », « Proposez-vous des devis pour les entreprises ? »</li>
+<li><b>Fiches produit</b> : « Quel est le poids du {modèle} ? », « Le {modèle} est-il remboursé ? », « Quelle autonomie / garantie ? » (alimente aussi un futur <code>Product</code>/FAQ schema)</li>
+<li><b>/categorie-produit/medical-reeducation/</b> : « Un exosquelette médical est-il pris en charge ? », « Sur prescription ? »</li>
+</ul>
+</div>
+
+<!-- ============ PLAN ============ -->
+<h2 id="plan"><span class="e">🗓️</span>10. Plan d'action 30 jours</h2>
+<div class="card">
+<h4>Semaine 1 — Quick wins &amp; correctifs critiques</h4>
+<ul>
+<li>J1 : retirer l'en-tête CORS <code>localhost:3000</code> (C1) + supprimer la fuite H1 du forum (C5).</li>
+<li>J2 : optimiser /shop/ (title + meta + H1, C4) ; renommer l'auteur « ecrivain » en profils réels (C3).</li>
+<li>J3 : ajouter <code>alt</code> aux 3 images-sources récurrentes (I2) ; <code>sameAs</code> + description Organization (M2).</li>
+<li>J4-5 : désactiver le suffixe de titre sur produits/catégories + réécrire les ~20 titres &gt; 62 car. (I3) ; corriger les « &amp;amp; » des catégories (M4).</li>
+</ul>
+<h4>Semaine 2 — Schema produit &amp; performance</h4>
+<ul>
+<li>Activer Yoast WooCommerce SEO → <code>Product</code>/<code>Brand</code>/<code>Offer</code> sur les 77 fiches (C2) ; valider dans le test des résultats enrichis Google.</li>
+<li>Corriger le cache NitroPack des types produit/catégorie/fabricant (I4) ; mesurer le TTFB.</li>
+<li>Réécrire les H1 génériques des 4 catégories + /shop/ (I5).</li>
+</ul>
+<h4>Semaine 3 — E-E-A-T &amp; contenu</h4>
+<ul>
+<li>Bios auteurs + <code>Person</code> schema enrichi ; ajouter des liens sortants/sources sur les 10 articles les plus stratégiques (I1).</li>
+<li>Ajouter <code>og:image</code> aux pages listées en M1.</li>
+<li>Enrichir le hub /fabricant/ (495 mots) et /shop/ (M6).</li>
+</ul>
+<h4>Semaine 4 — Croissance</h4>
+<ul>
+<li>Publier 3-4 des nouveaux articles (comparatifs X vs Y, « alternative à », niches métier — section 9).</li>
+<li>Ajouter des blocs FAQ + FAQPage schema sur /shop/ et les fiches produit.</li>
+<li>Mailler les nouveaux contenus vers les fiches produit et catégories.</li>
+</ul>
+</div>
+
+<!-- ============ ANNEXE ============ -->
+<h2 id="annexe"><span class="e">📎</span>11. Annexe : données brutes</h2>
+
+<div class="card">
+<h4>Structure du sitemap</h4>
+<table>
+<thead><tr><th>Sitemap enfant</th><th>URL</th><th>Nb</th><th>Statut</th></tr></thead>
+<tbody>
+<tr><td>Articles</td><td><span class="mono">/post-sitemap.xml</span></td><td>56</td><td class="good">200</td></tr>
+<tr><td>Pages</td><td><span class="mono">/page-sitemap.xml</span></td><td>39</td><td class="good">200</td></tr>
+<tr><td>Produits</td><td><span class="mono">/product-sitemap.xml</span></td><td>77</td><td class="good">200</td></tr>
+<tr><td>Catégories produit</td><td><span class="mono">/product_cat-sitemap.xml</span></td><td>4</td><td class="good">200</td></tr>
+<tr><td colspan="2"><b>Total</b></td><td><b>176</b></td><td class="good">100 % en 200</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="grid2">
+<div class="card">
+<h4>En-têtes HTTP (accueil)</h4>
+<pre>HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Cache-Control: no-cache
+X-Nitro-Cache: HIT
+Vary: user-agent,Accept-Encoding
+Access-Control-Allow-Origin: http://localhost:3000   &lt;-- C1
+Access-Control-Allow-Credentials: true               &lt;-- C1
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Server: cloudflare
+Alt-Svc: h3=":443"</pre>
+<p class="muted">En-têtes de sécurité absents : pas de <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Content-Security-Policy</code>, <code>Referrer-Policy</code>. Recommandé de les ajouter (durcissement, sans impact SEO direct).</p>
+</div>
+<div class="card">
+<h4>robots.txt (extrait)</h4>
+<pre>User-agent: *
+Content-Signal: search=yes,ai-train=no
+Allow: /
+
+User-agent: ClaudeBot   → Disallow: /
+User-agent: GPTBot      → Disallow: /
+User-agent: CCBot       → Disallow: /
+User-agent: Google-Extended → Disallow: /
+User-agent: Bytespider  → Disallow: /
+User-agent: PetalBot/MJ12bot/DotBot → Disallow: /
+
+Sitemap: https://exosquelette.fr/sitemap.xml
+Sitemap: https://exosquelette.fr/sitemap_index.xml</pre>
+<p class="muted">Config Cloudflare « Content-Signal » : recherche autorisée, entraînement IA bloqué. Conforme.</p>
+</div>
+</div>
+
+<div class="card">
+<h4>Stack technique détectée</h4>
+<div class="kv"><b>CMS</b><span>WordPress</span></div>
+<div class="kv"><b>E-commerce</b><span>WooCommerce (CPT <code>product</code> / taxonomie <code>product_cat</code>)</span></div>
+<div class="kv"><b>SEO</b><span>Yoast SEO (sitemap <code>main-sitemap.xsl</code>, schema @graph)</span></div>
+<div class="kv"><b>Cache / CDN</b><span>NitroPack (<code>X-Nitro-Cache</code>, <code>cdn-ildfkoj.nitrocdn.com</code>) + Cloudflare</span></div>
+<div class="kv"><b>Forum</b><span>bbPress (<span class="mono">/community/</span>)</span></div>
+<div class="kv"><b>Langue</b><span>Monolingue fr-FR (pas de hreflang — correct)</span></div>
+<div class="kv"><b>Analytics</b><span>Microsoft Clarity détecté (audits précédents) — vérifier le consentement RGPD</span></div>
+</div>
+
+<div class="card">
+<h4>Méthodologie</h4>
+<p class="muted">176 URL (100 % du sitemap) téléchargées via <code>curl</code> et analysées par script (Perl/grep) : extraction title, meta description, meta robots, canonical, Hn, <code>alt</code> images, JSON-LD, Open Graph, comptage de mots. Vérifications ciblées : redirections (<code>curl -I</code>), TTFB/poids (<code>curl -w</code>), en-têtes, octets d'encodage (<code>xxd</code>), schema JSON-LD complet, liens internes/externes. L'encodage suspecté a été <b>vérifié au niveau octet</b> et écarté comme artefact d'outil — illustration du principe « preuve avant affirmation ».</p>
+</div>
+
+<footer>
+  Audit réalisé le 24 juin 2026 · exosquelette.fr · 176 URL analysées · Score global 72/100<br>
+  Données brutes conservées dans <code>E:\saad\exo\seo-audit\</code> (summary.tsv, images_noalt.tsv, jsonld.tsv, headers.txt, timing.txt, redirects.txt, schema_*.txt).
+</footer>
+
+</div>
+</body>
+</html>

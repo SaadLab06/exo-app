@@ -1,0 +1,87 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exosquelette.fr audit — 2026-05-29</title>
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--accent:#2563eb}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f1f5f9}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 64px}
+header{background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding:32px 0;margin-bottom:28px}
+header .wrap{padding-bottom:0}
+h1{margin:0 0 4px;font-size:24px;letter-spacing:-.3px}
+.sub{color:#94a3b8;font-size:14px}
+.badge{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:700;font-size:15px;color:#fff;background:#dc2626}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:-44px 0 28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card .k{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.card .v{font-size:28px;font-weight:700;margin-top:2px}
+.v.p0{color:var(--bad)}.v.p1{color:var(--warn)}.v.p2{color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+h2{font-size:17px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+h2 .tag{font-size:12px;font-weight:600;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);font-weight:600}
+td.num{text-align:center;font-variant-numeric:tabular-nums}
+td.page{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:700}.muted{color:var(--muted)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.ok{background:#dcfce7;color:#166534}.pill.bad{background:#fee2e2;color:#991b1b}.pill.warn{background:#fef3c7;color:#92400e}
+.note{background:#f8fafc;border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;color:#334155;font-size:13px;margin-top:12px}
+.fixcard{border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.fixcard.p0{background:#fef2f2;border:1px solid #fecaca}.fixcard.p1{background:#fffbeb;border:1px solid #fde68a}.fixcard.p2{background:#f8fafc;border:1px solid var(--line)}
+.fixcard h3{margin:0 0 8px;font-size:15px}.fixcard .count{float:right;background:rgba(0,0,0,.07);border-radius:999px;padding:1px 10px;font-size:13px}
+.fixcard ol{margin:0;padding-left:20px}.fixcard li{margin:5px 0}
+figure{margin:0;text-align:center}figure img{width:100%;height:240px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;display:block}figcaption{font-size:12px;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.legend{font-size:12px;color:var(--muted);margin-top:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+a{color:var(--accent)}
+</style></head><body>
+<header><div class="wrap"><h1>exosquelette.fr — Technical &amp; Tracking Audit</h1>
+<div class="sub">2026-05-29 · Ticket EX-20 (bi-weekly) · Prior run: none — baseline</div>
+<div class="badge">Red</div></div></header>
+<div class="wrap">
+<div class="cards">
+<div class="card"><div class="k">Status</div><div class="v" style="color:#dc2626">Red</div></div>
+<div class="card"><div class="k">Regressions</div><div class="v">—</div></div>
+<div class="card"><div class="k">Fixes</div><div class="v">—</div></div>
+<div class="card"><div class="k">P0</div><div class="v p0">1</div></div>
+<div class="card"><div class="k">P1</div><div class="v p1">4</div></div>
+<div class="card"><div class="k">P2</div><div class="v p2">5</div></div>
+</div>
+
+<section><h2>Lighthouse — Mobile <span class="tag">4× CPU + slow-4G (devtools throttling)</span></h2>
+<table><thead><tr><th>Page</th><th>Perf</th><th>A11y</th><th>BP</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT*</th></tr></thead>
+<tbody><tr><td class="page">/</td><td class="num ok">73</td><td class="num ok">91</td><td class="num bad">71 ✗</td><td class="num bad">85 ✗</td><td class="num ok">2.47s</td><td class="num ok">0.000</td><td class="num">1249 ms</td></tr><tr><td class="page">/categorie-produit/sport-loisir/</td><td class="num ok">87</td><td class="num ok">96</td><td class="num bad">75 ✗</td><td class="num bad">92 ✗</td><td class="num ok">1.61s</td><td class="num ok">0.000</td><td class="num">475 ms</td></tr><tr><td class="page">/produit/dnsys-x1/</td><td class="num ok">72</td><td class="num ok">97</td><td class="num bad">75 ✗</td><td class="num bad">85 ✗</td><td class="num ok">2.15s</td><td class="num ok">0.000</td><td class="num">1519 ms</td></tr></tbody></table>
+<div class="legend">Thresholds: Perf ≥70 · A11y ≥90 · BP ≥90 · SEO ≥95 · LCP &lt;2.5s · CLS &lt;0.1. ✗ = below threshold.</div>
+<div class="note"><b>*TBT</b> is the lab proxy for <b>INP</b> — INP is field-only and not lab-measurable. High mobile TBT signals interactivity/INP risk.</div></section>
+
+<section><h2>Lighthouse — Desktop</h2>
+<table><thead><tr><th>Page</th><th>Perf</th><th>A11y</th><th>BP</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr></thead>
+<tbody><tr><td class="page">/</td><td class="num ok">100</td><td class="num ok">91</td><td class="num bad">78 ✗</td><td class="num bad">85 ✗</td><td class="num ok">0.55s</td><td class="num ok">0.050</td><td class="num">0 ms</td></tr><tr><td class="page">/categorie-produit/sport-loisir/</td><td class="num ok">99</td><td class="num ok">96</td><td class="num bad">78 ✗</td><td class="num bad">92 ✗</td><td class="num ok">0.54s</td><td class="num ok">0.064</td><td class="num">0 ms</td></tr><tr><td class="page">/produit/dnsys-x1/</td><td class="num ok">100</td><td class="num ok">97</td><td class="num bad">78 ✗</td><td class="num bad">85 ✗</td><td class="num ok">0.50s</td><td class="num ok">0.015</td><td class="num">0 ms</td></tr></tbody></table></section>
+
+<section><h2>Crawl &amp; Errors</h2>
+<table><tbody>
+<tr><td>Console errors</td><td><span class="pill ok">✓ 0</span></td></tr>
+<tr><td>Failed requests (≥400)</td><td><span class="pill ok">✓ 0</span></td></tr>
+<tr><td>Broken links (real)</td><td><span class="pill ok">✓ 0</span> <span class="muted">(+1 benign)</span></td></tr>
+<tr><td>Mobile horizontal overflow</td><td><span class="pill ok">✓ none</span></td></tr>
+</tbody></table>
+<h2 style="margin-top:18px;font-size:14px;border:0">Flagged links</h2><table><thead><tr><th>URL</th><th>Status</th><th>Source</th><th>Verdict</th></tr></thead><tbody><tr><td class="page">/cdn-cgi/l/email-protection</td><td class="num">404</td><td class="page">/</td><td><span class="pill warn">benign — CF email-obfuscation</span></td></tr></tbody></table>
+<h2 style="margin-top:18px;font-size:14px;border:0">Mobile renders (iPhone 13)</h2><div class="thumbs"><figure><a href="screenshots/home-mobile.png" target="_blank" title="open full screenshot"><img src="screenshots/home-mobile.png" alt="home"></a><figcaption>home (top — click for full)</figcaption></figure><figure><a href="screenshots/category-mobile.png" target="_blank" title="open full screenshot"><img src="screenshots/category-mobile.png" alt="category"></a><figcaption>category (top — click for full)</figcaption></figure><figure><a href="screenshots/product-mobile.png" target="_blank" title="open full screenshot"><img src="screenshots/product-mobile.png" alt="product"></a><figcaption>product (top — click for full)</figcaption></figure></div></section>
+
+<section><h2>Tracking Verification <span class="tag">no form/lead submitted</span></h2>
+<table><thead><tr><th>Step</th><th>Page</th><th>Clarity</th><th>Analytics</th><th>Conversion</th><th>Notes</th></tr></thead>
+<tbody><tr><td>1</td><td class="page">/produit/dnsys-x1/</td><td><span class="pill ok">✓ wnt3gd627u</span></td><td><span class="pill bad">✗ none</span></td><td><span class="pill bad">✗ not wired</span></td><td class="muted">cmp=unknown-cmp-present</td></tr><tr><td>2</td><td class="page">/nous-contacter/</td><td><span class="pill ok">✓ wnt3gd627u</span></td><td><span class="pill bad">✗ none</span></td><td><span class="pill bad">✗ not wired</span></td><td class="muted">cmp=none-detected</td></tr></tbody></table>
+<div class="note">Baseline: Clarity <code>wnt3gd627u</code>, analytics expected = none. <br><b>Carried-forward Clarity context (not re-flagged):</b> no rage clicks; "dead clicks" = users selecting text / clicking empty space, not broken buttons. <br><b>End-to-end conversion test</b> not performed (would require a real production submission) — validate on staging.</div></section>
+
+<section><h2>Changes Since Last Run</h2>
+<p><b>First run — baseline established.</b> No prior dated folder to diff. Watch next run: near-threshold LCP, whether GA4/GTM appears (improvement), BP/SEO scores.</p></section>
+
+<section><h2>Prioritized Fix List</h2>
+<div class="fixcard p0"><h3>🔴 P0 — breaks funnel or tracking <span class="count">1</span></h3><ol><li>No analytics/conversion tracking on the lead funnel — only Microsoft Clarity (behavioural). Lead submissions cannot be counted/attributed. Add GA4 (via GTM) + a `generate_lead`/`form_submit` event on the contact form (+ Ads conversion if running ads). Verify on staging.</li></ol></div>
+<div class="fixcard p1"><h3>🟠 P1 — perf / SEO / funnel console <span class="count">4</span></h3><ol><li>High mobile TBT 1249ms on home → INP risk; defer/segment JS.</li><li>High mobile TBT 1519ms on product → INP risk; defer/segment JS.</li><li>Best-Practices &lt; 90 on 3 page(s). Actionable: image-aspect-ratio, image-size-responsive.</li><li>SEO &lt; 95 on 3 page(s). Actionable: crawlable-anchors.</li></ol></div>
+<div class="fixcard p2"><h3>🟡 P2 — minor / likely no action <span class="count">5</span></h3><ol><li>LCP (mobile) 2.47s on home is near the 2.5s limit — monitor.</li><li>1 link flagged but benign (Cloudflare email-obfuscation / CF-blocked). Documented, no action.</li><li>`robots-txt`: robots.txt 'error' is typically the `Content-Signal` AI-opt-out directive Lighthouse doesn't recognise — likely intentional; verify then ignore.</li><li>`third-party-cookies`: Driven by Microsoft Clarity's cookies; unavoidable while Clarity is used. Informational.</li><li>`inspector-issues`: DevTools 'Issues' entry is the same third-party-cookie deprecation. Informational.</li></ol></div></section>
+
+<footer>Read-only diagnostic · Lighthouse + Playwright headless · Cloudflare/LWS handled via warm-up.<br>
+Raw artifacts: <a href="lighthouse/">lighthouse/</a> · <a href="playwright/">playwright/</a> · <a href="screenshots/">screenshots/</a> · <a href="report.md">report.md</a></footer>
+</div></body></html>

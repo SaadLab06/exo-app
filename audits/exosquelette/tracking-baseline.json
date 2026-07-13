@@ -1,0 +1,12 @@
+{
+  "_comment": "Auto-detected tracking baseline (EX-20). Future runs flag drift from these values.",
+  "establishedRun": "2026-05-29",
+  "clarityTagId": "wnt3gd627u",
+  "clarityBeaconFires": true,
+  "analyticsId": null,
+  "analyticsPresent": false,
+  "gtmPresent": false,
+  "conversionTrackingWired": false,
+  "consentPlatform": "none-detected",
+  "notes": "Only Microsoft Clarity is installed. No GA4/GTM/Google Ads/UA/Facebook Pixel. Lead funnel (multi-step quiz -> ENVOYER) has no analytics conversion tracking. If GA4/GTM appears in a future run, that is an improvement, not a regression."
+}

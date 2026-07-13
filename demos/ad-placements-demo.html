@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Démo — Emplacements publicitaires · exosquelette.fr</title>
+<style>
+  :root{
+    --ink:#0f1721; --ink2:#1b2735; --line:#e3e8ef; --muted:#67768a;
+    --blue:#1f6feb; --blue-d:#1659c7; --bg:#f5f7fa; --card:#fff;
+    --gold:#e6a700; --gold-d:#b98500; --ad:#0a7d52;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.5}
+  h1,h2,h3,h4{margin:0 0 .4em;line-height:1.2}
+  a{color:var(--blue);text-decoration:none}
+  img{max-width:100%}
+
+  /* ---- demo chrome ---- */
+  .demo-bar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;
+    padding:10px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+    font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .demo-bar strong{font-size:14px;letter-spacing:.3px}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff14;
+    padding:4px 10px;border-radius:20px}
+  .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .sw.gold{background:var(--gold)} .sw.ad{background:var(--ad)}
+  .draft{margin-left:auto;background:#c8102e;padding:4px 12px;border-radius:20px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.5px;font-size:11px}
+
+  .emp{max-width:1180px;margin:34px auto;padding:0 22px}
+  .emp-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .emp-num{flex:none;width:42px;height:42px;border-radius:10px;background:var(--ink);
+    color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+  .emp-head h2{font-size:20px}
+  .emp-head p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:820px}
+  .frame{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 8px 26px rgba(15,23,33,.06)}
+  .url{background:#eef1f6;border-bottom:1px solid var(--line);padding:8px 14px;
+    font:12px/1 ui-monospace,Menlo,Consolas,monospace;color:#516074;display:flex;gap:8px;align-items:center}
+  .url::before{content:"";width:10px;height:10px;border-radius:50%;background:#cfd6e0;
+    box-shadow:16px 0 #cfd6e0,32px 0 #cfd6e0}
+  .url span{margin-left:34px}
+  .pad{padding:22px}
+
+  /* ---- fake site bits ---- */
+  .sitenav{display:flex;align-items:center;gap:22px;padding:14px 20px;background:var(--ink);color:#fff}
+  .logo{font-weight:800;letter-spacing:1px;font-size:15px}
+  .logo b{color:var(--blue)}
+  .sitenav .m{font-size:13px;color:#c7d0db}
+  .sitenav .m:hover{color:#fff}
+  .sep{flex:1}
+
+  /* product grid + cards */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .row{display:flex;gap:18px;overflow:hidden}
+  .row .pcard{flex:0 0 240px}
+  .pcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;
+    position:relative;display:flex;flex-direction:column}
+  .thumb{aspect-ratio:1/1;background:
+      radial-gradient(120% 120% at 50% 0,#eef2f7,#dfe6ee);
+      display:grid;place-items:center}
+  .thumb svg{width:58%;opacity:.55}
+  .pbody{padding:12px 13px 15px}
+  .pcat{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+  .pname{font-weight:700;font-size:15px;margin:3px 0 6px}
+  .price{font-weight:800;color:var(--ink)}
+  .price small{font-weight:600;color:var(--muted)}
+  .btn{display:inline-block;margin-top:11px;background:var(--blue);color:#fff;
+    padding:8px 13px;border-radius:8px;font-size:13px;font-weight:600}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+  /* THE editorial treatment */
+  .pcard.choice{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset,0 10px 24px rgba(230,167,0,.18)}
+  .ribbon{position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,var(--gold),var(--gold-d));
+    color:#1a1304;font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;
+    padding:7px 10px;display:flex;align-items:center;gap:6px;z-index:2}
+  .ribbon svg{width:14px;height:14px}
+  .pcard.choice .thumb{margin-top:32px}
+
+  .annot{margin-top:12px;font-size:13px;color:var(--ad);font-weight:600;display:flex;gap:7px;align-items:center}
+  .annot.gold{color:var(--gold-d)}
+  .annot svg{width:16px;height:16px;flex:none}
+
+  /* ---- AD CREATIVE (sidebar / blog / search) ---- */
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:24px}
+  .article h3{font-size:22px}
+  .article p{color:#33414f}
+  .skel{height:13px;background:#eef1f6;border-radius:6px;margin:9px 0}
+  .skel.s{width:70%}
+  .adbox{border:2px dashed var(--ad);border-radius:12px;padding:10px;background:#f3fbf7;position:sticky;top:64px}
+  .adtag{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ad);
+    display:flex;align-items:center;gap:6px;margin-bottom:8px}
+  .adtag svg{width:14px;height:14px}
+  .creative{border-radius:9px;overflow:hidden;background:#0c2a22;color:#eafff6;text-align:center}
+  .creative .ci{aspect-ratio:4/3;background:
+      radial-gradient(130% 110% at 30% 10%,#13d08a33,transparent),
+      linear-gradient(160deg,#0e3d30,#0a2019);display:grid;place-items:center}
+  .creative .ci svg{width:46%;opacity:.85}
+  .creative .ct{padding:14px}
+  .creative .brand{font-weight:800;letter-spacing:2px;font-size:12px;opacity:.8}
+  .creative .head{font-size:19px;font-weight:800;margin:6px 0}
+  .creative .save{display:inline-block;background:#13d08a;color:#062018;font-weight:800;
+    padding:8px 14px;border-radius:8px;margin-top:8px;font-size:14px}
+  .creative .small{font-size:11px;opacity:.6;margin-top:9px}
+
+  /* brand grid */
+  .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .brand{border:1px solid var(--line);border-radius:12px;padding:26px 14px;text-align:center;
+    background:#fff;font-weight:800;letter-spacing:1px;color:#3b4a5a;position:relative}
+  .brand.choice{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+  .brand .bn{font-size:18px}
+  .brand .banner{position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,var(--gold),var(--gold-d));
+    color:#1a1304;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;padding:6px;border-radius:11px 11px 0 0}
+  .brand.choice .bn{margin-top:22px}
+
+  /* popup */
+  .stage{position:relative;height:430px;overflow:hidden;background:#fff}
+  .stage .blurgrid{filter:blur(2px) brightness(.96);padding:22px;pointer-events:none}
+  .overlay{position:absolute;inset:0;background:rgba(7,12,18,.55);display:grid;place-items:center}
+  .modal{width:min(560px,86%);background:#fff;border-radius:16px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative}
+  .modal .x{position:absolute;top:10px;right:14px;color:#fff;font-size:22px;font-weight:700;opacity:.9}
+  .modal .top{background:linear-gradient(150deg,#0e3d30,#0a2019);color:#eafff6;padding:26px;text-align:center}
+  .modal .top .brand{letter-spacing:2px;font-size:12px;opacity:.75;font-weight:800}
+  .modal .top h3{font-size:24px;margin:8px 0 4px}
+  .modal .top p{opacity:.8;margin:0;font-size:14px}
+  .modal .bot{padding:20px 26px 26px;text-align:center}
+  .modal .save{display:inline-block;background:#13d08a;color:#062018;font-weight:800;padding:11px 22px;border-radius:9px}
+  .modal .mini{font-size:12px;color:var(--muted);margin-top:10px}
+
+  .foot{max-width:1180px;margin:50px auto;padding:0 22px;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--line);padding-top:18px}
+
+  @media(max-width:820px){.grid,.brands{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- reusable product silhouette -->
+<svg width="0" height="0" style="position:absolute"><symbol id="exo" viewBox="0 0 64 64">
+  <g fill="#8a9bb0"><circle cx="32" cy="11" r="7"/><rect x="27" y="19" width="10" height="22" rx="4"/>
+  <rect x="18" y="22" width="7" height="20" rx="3.5"/><rect x="39" y="22" width="7" height="20" rx="3.5"/>
+  <rect x="25" y="40" width="6" height="18" rx="3"/><rect x="33" y="40" width="6" height="18" rx="3"/>
+  <circle cx="21.5" cy="44" r="3"/><circle cx="42.5" cy="44" r="3"/></g></symbol></svg>
+
+<div class="demo-bar">
+  <strong>DÉMO — Emplacements publicitaires proposés</strong>
+  <span class="pill"><span class="sw gold"></span> Partenaire Officiel</span>
+  <span class="pill"><span class="sw ad"></span> Espace publicitaire</span>
+  <span class="draft">Brouillon · non publié</span>
+</div>
+
+<!-- ============ 1. CATALOGUE ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">1</div>
+    <div><h2>Catalogue comparatif — produit en 1ère position</h2>
+    <p>Le modèle choisi est épinglé en tête de liste avec le bandeau « Partenaire Officiel ». Mise en avant éditoriale, intégrée, premium.</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/comparatif-exosquelette/</span></div>
+    <div class="sitenav"><div class="logo">EXO<b>SQUELETTE</b>.FR</div>
+      <span class="m">Comparatif</span><span class="m">Catégories</span><span class="m">Fabricants</span><span class="m">Blog</span><span class="sep"></span><span class="m">Rechercher ⌕</span></div>
+    <div class="pad">
+      <h3 style="margin-bottom:16px">Tous les modèles d'exosquelettes</h3>
+      <div class="grid">
+        <div class="pcard choice">
+          <div class="ribbon"><svg viewBox="0 0 24 24" fill="#1a1304"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.8 5.9 20.8 7.1 14l-5-4.8 6.9-.9z"/></svg> Partenaire Officiel</div>
+          <div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Dnsys</div><div class="pname">Dnsys Z1</div>
+            <div class="price">3 000,00 €</div><span class="btn">Voir le modèle</span></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Dnsys</div><div class="pname">Dnsys X1 Lite</div>
+            <div class="price"><small>Prix sur devis</small></div><span class="btn ghost">Voir le modèle</span></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Comau</div><div class="pname">MATE-XT 4.0</div>
+            <div class="price"><small>Prix sur devis</small></div><span class="btn ghost">Voir le modèle</span></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Kenzen</div><div class="pname">K1 Ultra</div>
+            <div class="price">2 150,00 €</div><span class="btn ghost">Voir le modèle</span></div></div>
+      </div>
+      <div class="annot gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        Emplacement vendable : 1ère position + bandeau or, sur le comparatif global et sur chaque catégorie filtrée.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. CATÉGORIE ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">2</div>
+    <div><h2>Page catégorie — même mise en avant, ciblée</h2>
+    <p>Sur une catégorie précise (ex. Industriel &amp; artisan), un modèle différent peut être mis en avant — l'annonceur paie pour SA catégorie.</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/categorie-produit/industriel-artisan/</span></div>
+    <div class="pad">
+      <h3 style="margin-bottom:16px">Exosquelettes — Industriel &amp; artisan</h3>
+      <div class="grid">
+        <div class="pcard choice">
+          <div class="ribbon"><svg viewBox="0 0 24 24" fill="#1a1304"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.8 5.9 20.8 7.1 14l-5-4.8 6.9-.9z"/></svg> Partenaire Officiel</div>
+          <div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel &amp; artisan</div><div class="pname">ALTUO S2</div>
+            <div class="price">2 990,00 €</div><span class="btn">Voir le modèle</span></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel &amp; artisan</div><div class="pname">Every</div>
+            <div class="price">1 990,00 €</div><span class="btn ghost">Voir le modèle</span></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel &amp; artisan</div><div class="pname">EXIA</div>
+            <div class="price"><small>Prix sur devis</small></div><span class="btn ghost">Voir le modèle</span></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel &amp; artisan</div><div class="pname">Exo 18 Basic</div>
+            <div class="price">3 000,00 €</div><span class="btn ghost">Voir le modèle</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. HOME CAROUSEL ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">3</div>
+    <div><h2>Accueil — widget « Tous les modèles »</h2>
+    <p>Dans le carrousel de la page d'accueil, le modèle choisi passe en 1ère position avec le même bandeau (capture 1 du brief).</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/</span></div>
+    <div class="pad">
+      <h3 style="margin-bottom:16px">Tous les modèles d'exosquelettes</h3>
+      <div class="row">
+        <div class="pcard choice">
+          <div class="ribbon"><svg viewBox="0 0 24 24" fill="#1a1304"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.8 5.9 20.8 7.1 14l-5-4.8 6.9-.9z"/></svg> Partenaire Officiel</div>
+          <div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Dnsys</div><div class="pname">Dnsys Z1</div><div class="price">3 000,00 €</div></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Dnsys</div><div class="pname">Dnsys X1 Lite</div><div class="price"><small>Sur devis</small></div></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Comau</div><div class="pname">MATE-XT 4.0</div><div class="price"><small>Sur devis</small></div></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Kenzen</div><div class="pname">K1 Ultra</div><div class="price">2 150,00 €</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. RELATED ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">4</div>
+    <div><h2>Produits associés — même catégorie</h2>
+    <p>Sur une fiche produit, le modèle choisi apparaît en tête des « produits associés » de la même catégorie (capture 2 du brief).</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/produit/exia/</span></div>
+    <div class="pad">
+      <h3 style="margin-bottom:16px">Les autres exosquelettes — Industriel &amp; artisan</h3>
+      <div class="row">
+        <div class="pcard choice">
+          <div class="ribbon"><svg viewBox="0 0 24 24" fill="#1a1304"><path d="M12 2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.8 5.9 20.8 7.1 14l-5-4.8 6.9-.9z"/></svg> Partenaire Officiel</div>
+          <div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel &amp; artisan</div><div class="pname">ALTUO S2</div><div class="price">2 990,00 €</div></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel</div><div class="pname">Every</div><div class="price">1 990,00 €</div></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel</div><div class="pname">Exo 18 Basic</div><div class="price">3 000,00 €</div></div></div>
+        <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div>
+          <div class="pbody"><div class="pcat">Industriel</div><div class="pname">ExoActive</div><div class="price"><small>Sur devis</small></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BLOG SIDEBAR ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">5</div>
+    <div><h2>Article de blog — encart publicitaire latéral</h2>
+    <p>Bannière annonceur sur le côté de l'article (comme l'exemple Hypershell). Image + offre + bouton. Vendable au mois ou à la campagne.</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/blog/guide-exosquelette-industriel/</span></div>
+    <div class="pad">
+      <div class="layout">
+        <div class="article">
+          <h3>Comment choisir son exosquelette industriel en 2026</h3>
+          <div class="skel"></div><div class="skel"></div><div class="skel s"></div>
+          <div class="skel"></div><div class="skel"></div><div class="skel s"></div>
+          <div class="skel"></div><div class="skel s"></div>
+        </div>
+        <aside>
+          <div class="adbox">
+            <div class="adtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg> Espace publicitaire</div>
+            <div class="creative">
+              <div class="ci"><svg><use href="#exo"/></svg></div>
+              <div class="ct"><div class="brand">HYPERSHELL</div>
+                <div class="head">Jusqu'à 800 € de remise</div>
+                <span class="save">Voir l'offre →</span>
+                <div class="small">Annonce · sponsorisé</div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SEARCH ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">6</div>
+    <div><h2>Résultats de recherche — même encart latéral</h2>
+    <p>Le même espace publicitaire s'affiche à côté des résultats de la recherche interne.</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/?s=exosquelette+dos</span></div>
+    <div class="pad">
+      <div class="layout">
+        <div class="article">
+          <h3 style="font-size:18px;color:var(--muted)">12 résultats pour « exosquelette dos »</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px">
+            <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">Dnsys Z1</div><div class="price">3 000,00 €</div></div></div>
+            <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">ALTUO S2</div><div class="price">2 990,00 €</div></div></div>
+            <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">K1 Ultra</div><div class="price">2 150,00 €</div></div></div>
+            <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">Every</div><div class="price">1 990,00 €</div></div></div>
+          </div>
+        </div>
+        <aside>
+          <div class="adbox">
+            <div class="adtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg> Espace publicitaire</div>
+            <div class="creative">
+              <div class="ci"><svg><use href="#exo"/></svg></div>
+              <div class="ct"><div class="brand">VOTRE MARQUE</div>
+                <div class="head">Votre campagne ici</div>
+                <span class="save">300 × 250 / 300 × 600</span>
+                <div class="small">Annonce · sponsorisé</div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. FABRICANTS ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">7</div>
+    <div><h2>Page Fabricants — marque « choix de la rédaction »</h2>
+    <p>Sur la page des fabricants, une marque peut être mise en avant avec le bandeau éditorial.</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/fabricant/</span></div>
+    <div class="pad">
+      <h3 style="margin-bottom:16px">Tous les fabricants</h3>
+      <div class="brands">
+        <div class="brand choice"><div class="banner">★ Partenaire Officiel</div><div class="bn">DNSYS</div></div>
+        <div class="brand"><div class="bn">COMAU</div></div>
+        <div class="brand"><div class="bn">ALTUO</div></div>
+        <div class="brand"><div class="bn">KENZEN</div></div>
+        <div class="brand"><div class="bn">HYPERSHELL</div></div>
+        <div class="brand"><div class="bn">EVERY</div></div>
+        <div class="brand"><div class="bn">EXIA</div></div>
+        <div class="brand"><div class="bn">SUITX</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. POPUP ============ -->
+<section class="emp">
+  <div class="emp-head"><div class="emp-num">8</div>
+    <div><h2>Pop-up dédié sur les pages du catalogue</h2>
+    <p>Un pop-up annonceur, différent du pop-up actuel, déclenché sur le comparatif et les pages catégories.</p></div></div>
+  <div class="frame">
+    <div class="url"><span>exosquelette.fr/comparatif-exosquelette/?product_cat=industriel-artisan</span></div>
+    <div class="stage">
+      <div class="blurgrid">
+        <h3 style="margin-bottom:16px">Exosquelettes — Industriel &amp; artisan</h3>
+        <div class="grid">
+          <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">ALTUO S2</div><div class="price">2 990,00 €</div></div></div>
+          <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">Every</div><div class="price">1 990,00 €</div></div></div>
+          <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">EXIA</div><div class="price"><small>Sur devis</small></div></div></div>
+          <div class="pcard"><div class="thumb"><svg><use href="#exo"/></svg></div><div class="pbody"><div class="pname">Exo 18 Basic</div><div class="price">3 000,00 €</div></div></div>
+        </div>
+      </div>
+      <div class="overlay">
+        <div class="modal">
+          <span class="x">×</span>
+          <div class="top"><div class="brand">HYPERSHELL</div>
+            <h3>Adventure Days — jusqu'à 800 € offerts</h3>
+            <p>Du 23 au 30 juin · offre limitée</p></div>
+          <div class="bot"><span class="save">Profiter de l'offre →</span>
+            <div class="mini">Pop-up sponsorisé · s'affiche sur les pages catalogue</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  Démo statique — maquette des emplacements publicitaires pour exosquelette.fr · Aucune modification n'est en ligne · Produits/prix donnés à titre d'illustration.
+</div>
+
+</body>
+</html>
